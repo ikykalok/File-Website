@@ -4,13 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { AboutSupportSection } from "@/components/AboutSupportSection";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { Reveal } from "@/components/Reveal";
 import { HOME_FAQS } from "@/lib/site";
 import {
   fetchGitHubReleaseStats,
   GITHUB_LATEST_RELEASE_FALLBACK,
+  GITHUB_RELEASES_URL,
   GITHUB_REPO_URL,
   type ReleaseStats,
 } from "@/lib/github";
@@ -24,14 +22,13 @@ const InteractiveAppPreview = dynamic(
         className="phone-wrap"
         style={{
           height: "600px",
-          background: "#FFFFFF",
-          border: "1px solid rgba(17, 19, 24, 0.09)",
+          background: "#FFF8EE",
+          border: "1.5px solid #171512",
           borderRadius: "34px",
           display: "grid",
           placeItems: "center",
-          fontWeight: 600,
+          fontWeight: 700,
           fontSize: "14px",
-          color: "#5A606E",
         }}
       >
         Loading interactive preview...
@@ -49,13 +46,21 @@ type IconName =
   | "file"
   | "folder"
   | "github"
+  | "grid"
+  | "image"
+  | "lock"
+  | "menu"
+  | "music"
   | "network"
   | "play"
+  | "search"
   | "shield"
   | "sparkles"
   | "storage"
   | "trash"
-  | "video";
+  | "video"
+  | "x"
+  | "zap";
 
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -95,6 +100,41 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
     github: (
       <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.3 4 5 5 0 0 0 19.1.5S18 0 15 1.9a13.4 13.4 0 0 0-7 0C5 0 3.9.5 3.9.5A5 5 0 0 0 3.7 4a5.4 5.4 0 0 0-1.5 3.7c0 5.3 3.5 6.5 6.8 6.9A4.8 4.8 0 0 0 8 18v4" />
     ),
+    grid: (
+      <>
+        <rect x="3" y="3" width="7" height="7" rx="2" />
+        <rect x="14" y="3" width="7" height="7" rx="2" />
+        <rect x="3" y="14" width="7" height="7" rx="2" />
+        <rect x="14" y="14" width="7" height="7" rx="2" />
+      </>
+    ),
+    image: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <circle cx="9" cy="9" r="2" />
+        <path d="m21 15-5-5L5 21" />
+      </>
+    ),
+    lock: (
+      <>
+        <rect x="4" y="10" width="16" height="11" rx="3" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </>
+    ),
+    menu: (
+      <>
+        <path d="M4 7h16" />
+        <path d="M4 12h16" />
+        <path d="M4 17h16" />
+      </>
+    ),
+    music: (
+      <>
+        <path d="M9 18V5l11-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="17" cy="16" r="3" />
+      </>
+    ),
     network: (
       <>
         <rect x="3" y="3" width="7" height="7" rx="2" />
@@ -104,6 +144,12 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
       </>
     ),
     play: <path d="m8 5 11 7-11 7Z" />,
+    search: (
+      <>
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </>
+    ),
     shield: (
       <>
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
@@ -139,6 +185,13 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
         <path d="m17 10 4-2v8l-4-2" />
       </>
     ),
+    x: (
+      <>
+        <path d="m6 6 12 12" />
+        <path d="m18 6-12 12" />
+      </>
+    ),
+    zap: <path d="M13 2 4 14h7l-1 8 9-12h-7Z" />,
   };
   return (
     <svg
@@ -147,7 +200,7 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.75"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -198,24 +251,43 @@ const features = [
   },
 ];
 
-export function HomeClient({
-  initialStats,
-  initialRelease,
-}: {
-  initialStats?: ReleaseStats;
-  initialRelease?: ReleaseStats;
-}) {
+function Logo() {
+  return (
+    <a className="brand" href="#top" aria-label="My File home">
+      <img
+        src="/assets/my-file-logo.png?v=2"
+        alt="My File Android File Manager icon"
+        width={40}
+        height={40}
+        style={{
+          width: "40px",
+          height: "40px",
+          objectFit: "contain",
+          borderRadius: "12px",
+          border: "2px solid #111111",
+          boxShadow: "2px 2px 0px #111111",
+          flexShrink: 0,
+        }}
+      />
+      <span>
+        my<span>file</span>
+      </span>
+    </a>
+  );
+}
+
+export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
   const [openFaq, setOpenFaq] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [stats, setStats] = useState<ReleaseStats>(
-    initialStats ??
-      initialRelease ?? {
-        stars: null,
-        totalApkDownloads: null,
-        latestVersion: null,
-        latestReleaseDate: null,
-        publishedReleasesCount: null,
-        apkDownloadUrl: GITHUB_LATEST_RELEASE_FALLBACK,
-      }
+    initialStats ?? {
+      stars: null,
+      totalApkDownloads: null,
+      latestVersion: null,
+      latestReleaseDate: null,
+      publishedReleasesCount: null,
+      apkDownloadUrl: GITHUB_LATEST_RELEASE_FALLBACK,
+    }
   );
 
   useEffect(() => {
@@ -235,341 +307,372 @@ export function HomeClient({
 
   return (
     <>
-      <SiteHeader apkDownloadUrl={stats.apkDownloadUrl} />
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <header className="nav-shell">
+        <nav aria-label="Primary navigation">
+          <Logo />
+          <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+            <a href="#features" onClick={() => setMenuOpen(false)}>
+              Features
+            </a>
+            <a href="#experience" onClick={() => setMenuOpen(false)}>
+              Experience
+            </a>
+            <a href="#faq" onClick={() => setMenuOpen(false)}>
+              FAQ
+            </a>
+            <Link href="/blog" onClick={() => setMenuOpen(false)}>
+              Blog
+            </Link>
+            <a href="#open-source" onClick={() => setMenuOpen(false)}>
+              Open source
+            </a>
+          </div>
+          <div className="nav-actions">
+            <a
+              className="github-link"
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="github" size={18} />
+              <span>GitHub</span>
+            </a>
+            <a
+              className="button button-small"
+              href={stats.apkDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get the app <Icon name="arrow" size={16} />
+            </a>
+          </div>
+          <button
+            className="menu-button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            type="button"
+          >
+            <Icon name={menuOpen ? "x" : "menu"} />
+          </button>
+        </nav>
+      </header>
 
       <main id="top">
-        <section className="hero section hero-pastel-stage">
+        <section className="hero section">
+          <div className="hero-geo-accents" aria-hidden="true">
+            <svg width="100%" height="100%" viewBox="0 0 1180 680" fill="none" preserveAspectRatio="none">
+              <rect x="28" y="34" width="64" height="64" rx="14" fill="#FFE156" stroke="#111111" strokeWidth="2" opacity="0.55" />
+              <circle cx="520" cy="72" r="14" fill="#FFD6E0" stroke="#111111" strokeWidth="2" opacity="0.7" />
+              <polygon points="1095,62 1140,136 1050,136" fill="#CBEFF2" stroke="#111111" strokeWidth="2" opacity="0.7" />
+              <path d="M56 590h24M68 578v24" stroke="#111111" strokeWidth="2.5" strokeLinecap="round" opacity="0.35" />
+              <circle cx="1115" cy="596" r="18" fill="#E4D9FF" stroke="#111111" strokeWidth="2" opacity="0.65" />
+            </svg>
+          </div>
           <div className="hero-copy">
-            <div className="hero-brand-showcase hero-enter">
-              <div className="hero-app-squircle">
-                <img
-                  src="/assets/my-file-logo.png?v=2"
-                  alt="My File Android app icon"
-                  width={44}
-                  height={44}
-                />
-              </div>
-              <div className="eyebrow" style={{ marginBottom: 0 }}>
-                <Icon name="sparkles" size={14} /> Free, offline-first Android file manager
-              </div>
+            <div className="eyebrow">
+              <Icon name="sparkles" size={15} /> Free, offline-first Android file manager
             </div>
-            <h1 className="hero-enter-delay-1">
+            <h1>
               Everything you need.
               <br />
               <span>Nothing in your way.</span>
             </h1>
-            <p className="hero-enter-delay-2">
+            <p>
               My File is a free, offline-first Android file manager that brings internal storage,
               SD cards, 7 cloud drives, and SMB or FTP servers into one fast workspace.
             </p>
-            <div className="hero-buttons hero-enter-delay-2">
+            <div className="hero-buttons">
               <a
-                className="btn btn-primary"
+                className="button"
                 href={stats.apkDownloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Icon name="download" size={17} /> Download Free APK
+                <Icon name="download" size={18} /> Download Free APK
               </a>
               <a className="text-button" href="#experience">
                 <span>
-                  <Icon name="play" size={14} />
+                  <Icon name="play" size={16} />
                 </span>{" "}
-                Explore Preview
+                See how it works
               </a>
             </div>
-            <div className="hero-pills-row hero-enter-delay-3">
-              <span className="hero-cap-pill pill-sky">
-                <span className="status-dot" aria-hidden="true" />
-                {versionLabel}
-                {dateLabel ? ` · ${dateLabel}` : ""}
+            <div className="hero-note">
+              <span className="avatars" aria-hidden="true">
+                <i>M</i>
+                <i>Y</i>
+                <i>F</i>
               </span>
-              <span className="hero-cap-pill pill-mint">100% Offline</span>
-              <span className="hero-cap-pill pill-lavender">Ad-Free</span>
-              <span className="hero-cap-pill">Open Source</span>
-              <span className="hero-cap-pill">Android 5.0+</span>
+              <span>
+                <strong>{versionLabel}</strong>
+                {dateLabel ? ` · Released ${dateLabel}` : " · Android 5.0+ · Signed GitHub APK"}
+              </span>
             </div>
           </div>
-
-          <div className="hero-visual hero-enter-delay-2">
-            <div style={{ textAlign: "center" }}>
-              <span className="section-label neutral" style={{ marginBottom: "6px" }}>
-                Interactive Preview
-              </span>
-              <p style={{ fontSize: "13px", color: "var(--muted)", margin: 0 }}>
-                Explore 23 interactive My File screens right here. No installation required.
-              </p>
-            </div>
-            <div className="preview-glass-frame">
+          <div className="hero-visual">
+            <div className="preview-showcase-frame">
+              <div style={{ textAlign: "center" }}>
+                <span className="section-label" style={{ marginBottom: "6px" }}>
+                  Try My File
+                </span>
+                <p style={{ fontSize: "12.5px", color: "var(--muted)", margin: 0, fontWeight: 600 }}>
+                  Explore 23 interactive My File screens right here. No installation required.
+                </p>
+              </div>
               <InteractiveAppPreview />
             </div>
           </div>
         </section>
 
-        <Reveal>
-          <section className="trust-strip glass-tier-1" aria-label="Release and project metrics">
-            <div>
-              <strong>{stats.stars !== null ? stats.stars.toLocaleString() : "—"}</strong>
-              <span>GitHub stars</span>
-            </div>
-            <div>
-              <strong>
-                {stats.totalApkDownloads !== null ? stats.totalApkDownloads.toLocaleString() : "—"}
-              </strong>
-              <span>APK downloads</span>
-            </div>
-            <div>
-              <strong>{versionLabel}</strong>
-              <span>Latest version</span>
-            </div>
-            <div>
-              <strong>
-                {stats.publishedReleasesCount !== null ? stats.publishedReleasesCount : "—"}
-              </strong>
-              <span>Published releases</span>
-            </div>
-          </section>
-        </Reveal>
+        <section className="trust-strip" aria-label="Release and project metrics">
+          <div>
+            <strong>{stats.stars !== null ? stats.stars.toLocaleString() : "—"}</strong>
+            <span>GitHub stars</span>
+          </div>
+          <i />
+          <div>
+            <strong>
+              {stats.totalApkDownloads !== null ? stats.totalApkDownloads.toLocaleString() : "—"}
+            </strong>
+            <span>APK downloads</span>
+          </div>
+          <i />
+          <div>
+            <strong>{versionLabel}</strong>
+            <span>Latest version</span>
+          </div>
+          <i />
+          <div>
+            <strong>
+              {stats.publishedReleasesCount !== null ? stats.publishedReleasesCount : "—"}
+            </strong>
+            <span>Published releases</span>
+          </div>
+        </section>
 
         <section className="section intro" id="features">
-          <Reveal>
-            <div className="section-label">Built around you</div>
-            <div className="section-heading">
-              <h2>
-                File management,
-                <br />
-                finally built for <em>speed.</em>
-              </h2>
-              <p>
-                My File combines local storage, 7 cloud drives, and 4 network protocols in one free
-                Android app for Android 5.0 and above, with zero accounts required.
-              </p>
-            </div>
-          </Reveal>
+          <div className="section-label">Built around you</div>
+          <div className="section-heading">
+            <h2>
+              File management,
+              <br />
+              finally built for <em>speed.</em>
+            </h2>
+            <p>
+              My File combines local storage, 7 cloud drives, and 4 network protocols in one free
+              Android app for Android 5.0 and above, with zero accounts required.
+            </p>
+          </div>
           <div className="feature-grid">
-            {features.map((feature, idx) => (
-              <Reveal key={feature.title} delayMs={(idx % 3) * 70}>
-                <article
-                  className={`feature-card ${feature.tone} ${feature.wide ? "wide" : ""}`}
-                  style={{ height: "100%" }}
-                >
-                  <div className="feature-icon">
-                    <Icon name={feature.icon} size={22} />
-                  </div>
-                  <div>
-                    <h3>{feature.title}</h3>
-                    <p>{feature.text}</p>
-                  </div>
-                </article>
-              </Reveal>
+            {features.map((feature) => (
+              <article
+                className={`feature-card ${feature.tone} ${feature.wide ? "wide" : ""}`}
+                key={feature.title}
+              >
+                <div className="feature-icon">
+                  <Icon name={feature.icon} size={25} />
+                </div>
+                <div>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.text}</p>
+                </div>
+                <span className="card-arrow" aria-hidden="true">
+                  <Icon name="arrow" size={18} />
+                </span>
+              </article>
             ))}
           </div>
         </section>
 
         <section className="experience-wrap" id="experience">
-          <Reveal>
-            <div className="section experience glass-tier-1">
-              <div className="experience-copy">
-                <div className="section-label">Effortless by default</div>
-                <h2>
-                  From cluttered folders to
-                  <br />
-                  <span>clean storage.</span>
-                </h2>
-                <p>
-                  My File Storage Analysis scans your Android device offline in seconds, surfacing
-                  large videos, duplicate files, and old downloads so you can reclaim gigabytes
-                  safely with the Recycle Bin.
-                </p>
-                <ul>
-                  <li>
-                    <span>
-                      <Icon name="check" size={14} />
-                    </span>
-                    Smart categories for Images, Videos, Audio, Documents, Downloads, and Apps
-                  </li>
-                  <li>
-                    <span>
-                      <Icon name="check" size={14} />
-                    </span>
-                    Visual storage insights to spot space hogs before deleting anything
-                  </li>
-                  <li>
-                    <span>
-                      <Icon name="check" size={14} />
-                    </span>
-                    Instant search across internal storage, SD cards, and connected drives
-                  </li>
-                </ul>
-                <a
-                  className="btn btn-primary"
-                  href={stats.apkDownloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Download latest APK <Icon name="arrow" size={16} />
-                </a>
-              </div>
-              <div className="organize-panel glass-tier-2">
-                <div className="organize-head">
-                  <div>
-                    <small>Storage Analysis</small>
-                    <strong>Make room for what matters</strong>
-                  </div>
+          <div className="section experience">
+            <div className="experience-copy">
+              <div className="section-label light">Effortless by default</div>
+              <h2>
+                From cluttered folders to
+                <br />
+                <span>clean storage.</span>
+              </h2>
+              <p>
+                My File Storage Analysis scans your Android device offline in seconds, surfacing
+                large videos, duplicate files, and old downloads so you can reclaim gigabytes safely
+                with the Recycle Bin.
+              </p>
+              <ul>
+                <li>
                   <span>
-                    <Icon name="sparkles" size={18} />
+                    <Icon name="check" size={16} />
                   </span>
-                </div>
-                <div className="space-orbit">
-                  <div>
-                    <strong>8.6 GB</strong>
-                    <small>Ready to review and clear</small>
-                  </div>
-                </div>
-                <div className="clean-list">
-                  <div>
-                    <span className="clean-icon purple">
-                      <Icon name="file" size={17} />
-                    </span>
-                    <p>
-                      <strong>Duplicate files</strong>
-                      <small>312 items</small>
-                    </p>
-                    <b>2.8 GB</b>
-                  </div>
-                  <div>
-                    <span className="clean-icon coral">
-                      <Icon name="video" size={17} />
-                    </span>
-                    <p>
-                      <strong>Large videos</strong>
-                      <small>18 items</small>
-                    </p>
-                    <b>4.1 GB</b>
-                  </div>
-                  <div>
-                    <span className="clean-icon blue">
-                      <Icon name="trash" size={17} />
-                    </span>
-                    <p>
-                      <strong>Old downloads</strong>
-                      <small>86 items</small>
-                    </p>
-                    <b>1.7 GB</b>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  className="btn btn-soft"
-                  style={{ width: "100%" }}
-                  onClick={() => setOpenFaq(5)}
-                >
-                  Learn about Recycle Bin recovery <Icon name="sparkles" size={15} />
-                </button>
-              </div>
+                  Smart categories for Images, Videos, Audio, Documents, Downloads, and Apps
+                </li>
+                <li>
+                  <span>
+                    <Icon name="check" size={16} />
+                  </span>
+                  Visual storage insights to spot space hogs before deleting anything
+                </li>
+                <li>
+                  <span>
+                    <Icon name="check" size={16} />
+                  </span>
+                  Instant search across internal storage, SD cards, and connected drives
+                </li>
+              </ul>
+              <a href={stats.apkDownloadUrl} target="_blank" rel="noopener noreferrer">
+                Download latest APK <Icon name="arrow" size={17} />
+              </a>
             </div>
-          </Reveal>
+            <div className="organize-panel">
+              <div className="organize-head">
+                <div>
+                  <small>Smart clean</small>
+                  <strong>Make room for what matters</strong>
+                </div>
+                <span>
+                  <Icon name="sparkles" size={19} />
+                </span>
+              </div>
+              <div className="space-orbit">
+                <div>
+                  <strong>8.6</strong>
+                  <small>GB ready to clear</small>
+                </div>
+              </div>
+              <div className="clean-list">
+                <div>
+                  <span className="clean-icon purple">
+                    <Icon name="file" size={18} />
+                  </span>
+                  <p>
+                    <strong>Duplicate files</strong>
+                    <small>312 items</small>
+                  </p>
+                  <b>2.8 GB</b>
+                </div>
+                <div>
+                  <span className="clean-icon coral">
+                    <Icon name="video" size={18} />
+                  </span>
+                  <p>
+                    <strong>Large videos</strong>
+                    <small>18 items</small>
+                  </p>
+                  <b>4.1 GB</b>
+                </div>
+                <div>
+                  <span className="clean-icon blue">
+                    <Icon name="trash" size={18} />
+                  </span>
+                  <p>
+                    <strong>Old downloads</strong>
+                    <small>86 items</small>
+                  </p>
+                  <b>1.7 GB</b>
+                </div>
+              </div>
+              <button type="button" onClick={() => setOpenFaq(5)}>
+                Clean safely <Icon name="sparkles" size={16} />
+              </button>
+            </div>
+          </div>
         </section>
 
         <section className="section open-source" id="open-source">
-          <Reveal>
-            <div className="source-card glass-tier-1">
-              <div className="source-copy">
-                <span className="source-icon">
-                  <Icon name="code" size={22} />
-                </span>
-                <div className="section-label">Built in the open</div>
-                <h2>
-                  Your files are personal.
-                  <br />
-                  Our code is open.
-                </h2>
-                <p>
-                  My File is open-source Android software built by independent developer Alok.
-                  Inspect every permission, verify our offline-first storage handling, and download
-                  signed APK releases directly from GitHub.
-                </p>
-                <div className="source-actions">
-                  <a
-                    className="btn btn-primary"
-                    href={GITHUB_REPO_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon name="github" size={17} /> View on GitHub
-                  </a>
-                  <Link href="/privacy" className="source-link">
-                    Read our privacy promise <Icon name="arrow" size={15} />
-                  </Link>
-                </div>
+          <div className="source-card">
+            <div className="source-copy">
+              <span className="source-icon">
+                <Icon name="code" size={25} />
+              </span>
+              <div className="section-label">Built in the open</div>
+              <h2>
+                Your files are personal.
+                <br />
+                Our code is open.
+              </h2>
+              <p>
+                My File is open-source Android software built by independent developer Alok. Inspect
+                every permission, verify our offline-first storage handling, and download signed
+                APK releases directly from GitHub.
+              </p>
+              <div className="source-actions">
+                <a
+                  className="button"
+                  href={GITHUB_REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="github" size={18} /> View on GitHub
+                </a>
+                <Link href="/privacy">
+                  Read our privacy promise <Icon name="arrow" size={16} />
+                </Link>
               </div>
-              <div className="code-window glass-tier-2">
-                <div className="code-top">
-                  <i />
-                  <i />
-                  <i />
-                  <span>privacy.ts</span>
-                </div>
-                <pre>
-                  <span className="purple-code">const</span> myFile = {"{"}
-                  <br />
-                  {"  "}accountRequired: <b>false</b>,
-                  <br />
-                  {"  "}offlineFirst: <b>true</b>,
-                  <br />
-                  {"  "}dataSelling: <b>false</b>,
-                  <br />
-                  {"  "}yourFiles: <strong>&quot;always yours&quot;</strong>
-                  <br />
-                  {"}"};
-                </pre>
-                <div className="verified">
-                  <span>
-                    <Icon name="shield" size={18} />
-                  </span>
-                  <div>
-                    <strong>Privacy verified</strong>
-                    <small>Open-source on GitHub</small>
-                  </div>
+            </div>
+            <div className="code-window">
+              <div className="code-top">
+                <i />
+                <i />
+                <i />
+                <span>privacy.ts</span>
+              </div>
+              <pre>
+                <span className="purple-code">const</span> myFile = {"{"}
+                <br />
+                {"  "}accountRequired: <b>false</b>,
+                <br />
+                {"  "}offlineFirst: <b>true</b>,
+                <br />
+                {"  "}dataSelling: <b>false</b>,
+                <br />
+                {"  "}yourFiles: <strong>&quot;always yours&quot;</strong>
+                <br />
+                {"}"};
+              </pre>
+              <div className="verified">
+                <span>
+                  <Icon name="shield" size={20} />
+                </span>
+                <div>
+                  <strong>Privacy verified</strong>
+                  <small>Open-source on GitHub</small>
                 </div>
               </div>
             </div>
-          </Reveal>
+          </div>
         </section>
 
-        <Reveal>
-          <section className="section quote-section" aria-label="User highlight">
-            <div className="quote-mark" aria-hidden="true">
-              “
+        <section className="section quote-section" aria-label="User highlight">
+          <div className="quote-mark" aria-hidden="true">
+            “
+          </div>
+          <blockquote>
+            It’s rare to find an app this capable that also feels this <em>thoughtful.</em> My
+            files finally make sense.
+          </blockquote>
+          <div className="quote-person">
+            <span>AK</span>
+            <div>
+              <strong>Arjun K.</strong>
+              <small>Android power user</small>
             </div>
-            <blockquote>
-              It’s rare to find an app this capable that also feels this <em>thoughtful.</em> My
-              files finally make sense.
-            </blockquote>
-            <div className="quote-person glass-tier-2">
-              <span>AK</span>
-              <div>
-                <strong>Arjun K.</strong>
-                <small>Android power user</small>
-              </div>
-              <b aria-label="5 out of 5 stars">★★★★★</b>
-            </div>
-          </section>
-        </Reveal>
+            <b aria-label="5 out of 5 stars">★★★★★</b>
+          </div>
+        </section>
 
         <section className="section faq" id="faq">
-          <Reveal>
-            <div className="faq-header">
-              <div className="section-label">Questions</div>
-              <h2>
-                Straight <em>answers.</em>
-              </h2>
-              <p style={{ color: "var(--muted)", marginTop: "12px", fontSize: "15.5px" }}>
-                Everything you need to know about downloading My File APK, supported Android
-                versions (5.0+), cloud drives, and offline privacy.
-              </p>
-            </div>
-          </Reveal>
+          <div className="faq-header">
+            <div className="section-label">Questions</div>
+            <h2>
+              Straight <em>answers.</em>
+            </h2>
+            <p style={{ color: "var(--muted)", marginTop: "12px", fontSize: "15px" }}>
+              Everything you need to know about downloading My File APK, supported Android versions
+              (5.0+), cloud drives, and offline privacy.
+            </p>
+          </div>
           <div className="faq-list">
             {HOME_FAQS.map(({ question, answer }, index) => {
               const isOpen = openFaq === index;
@@ -586,10 +689,8 @@ export function HomeClient({
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
-                  <div className="faq-answer-wrap">
-                    <div className="faq-answer">
-                      <p>{answer}</p>
-                    </div>
+                  <div className="faq-answer">
+                    <p>{answer}</p>
                   </div>
                 </div>
               );
@@ -598,42 +699,42 @@ export function HomeClient({
         </section>
 
         <section className="section download" id="download">
-          <Reveal>
-            <div className="download-card glass-tier-1">
-              <span className="download-logo" style={{ overflow: "hidden", padding: 0 }}>
-                <img
-                  src="/assets/my-file-logo.png?v=2"
-                  alt="My File Android app icon"
-                  width={60}
-                  height={60}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ width: "100%", height: "100%", objectFit: "contain" }}
-                />
-              </span>
-              <div className="section-label">Make space for better</div>
-              <h2>
-                Your files deserve
-                <br />a calmer home.
-              </h2>
-              <p>
-                Download the free My File APK for Android 5.0+ and manage local, cloud, and network
-                files in one place.
-              </p>
-              <a
-                className="btn btn-primary"
-                href={stats.apkDownloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="download" size={17} /> Download Free APK
-              </a>
-              <small>
-                Android 5.0+ · {versionLabel}
-                {dateLabel ? ` · ${dateLabel}` : ""}
-              </small>
-            </div>
-          </Reveal>
+          <div className="download-card">
+            <div className="download-orb orb-left" />
+            <div className="download-orb orb-right" />
+            <span className="download-logo" style={{ overflow: "hidden", padding: 0 }}>
+              <img
+                src="/assets/my-file-logo.png?v=2"
+                alt="My File Android app icon"
+                width={60}
+                height={60}
+                loading="lazy"
+                decoding="async"
+                style={{ width: "100%", height: "100%", objectFit: "contain" }}
+              />
+            </span>
+            <div className="section-label light">Make space for better</div>
+            <h2>
+              Your files deserve
+              <br />a calmer home.
+            </h2>
+            <p>
+              Download the free My File APK for Android 5.0+ and manage local, cloud, and network
+              files in one place.
+            </p>
+            <a
+              className="button button-white"
+              href={stats.apkDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="download" size={18} /> Download Free APK
+            </a>
+            <small>
+              Android 5.0+ · {versionLabel}
+              {dateLabel ? ` · ${dateLabel}` : ""}
+            </small>
+          </div>
         </section>
 
         <AboutSupportSection
@@ -652,7 +753,50 @@ export function HomeClient({
         </section>
       </main>
 
-      <SiteFooter apkDownloadUrl={stats.apkDownloadUrl} />
+      <footer>
+        <div className="footer-main">
+          <div>
+            <Logo />
+            <p>
+              A fast, offline-first and beautifully simple
+              <br />
+              file manager for Android.
+            </p>
+          </div>
+          <div className="footer-links">
+            <div>
+              <strong>Product</strong>
+              <a href="#features">Features</a>
+              <Link href="/blog">Blog</Link>
+              <a href={stats.apkDownloadUrl} target="_blank" rel="noopener noreferrer">
+                Download
+              </a>
+              <a href="#faq">FAQ</a>
+            </div>
+            <div>
+              <strong>Project</strong>
+              <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+              <a href={GITHUB_RELEASES_URL} target="_blank" rel="noopener noreferrer">
+                Releases
+              </a>
+              <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
+                Contribute
+              </a>
+            </div>
+            <div>
+              <strong>Legal</strong>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
+            </div>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} My File. Made with care for Android.</span>
+          <span>Open source. Always yours.</span>
+        </div>
+      </footer>
     </>
   );
 }

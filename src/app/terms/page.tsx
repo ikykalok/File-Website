@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions — My File Android File Manager",
@@ -27,22 +25,24 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <>
-      <SiteHeader />
-      <main className="section" style={{ maxWidth: "820px", paddingBlock: "40px 88px" }}>
-        <div style={{ marginBottom: "24px" }}>
-          <Link href="/" className="btn btn-secondary btn-sm">
-            &larr; Back to My File
-          </Link>
-        </div>
+    <main className="section" style={{ maxWidth: "820px", paddingBlock: "64px 96px" }}>
+      <div style={{ marginBottom: "32px" }}>
+        <Link
+          href="/"
+          className="button button-small"
+          style={{ display: "inline-flex", textDecoration: "none" }}
+        >
+          &larr; Back to My File
+        </Link>
+      </div>
 
-        <article className="doc-card" style={{ display: "flex", flexDirection: "column", gap: "18px", lineHeight: 1.7 }}>
-          <div className="section-label" style={{ marginBottom: "0", alignSelf: "flex-start" }}>
-            Legal Documentation
-          </div>
-          <h1 style={{ fontSize: "clamp(32px, 4.5vw, 48px)", letterSpacing: "-0.03em", fontWeight: 800, marginBottom: "4px" }}>
-            Terms &amp; Conditions
-          </h1>
+      <article className="neo-card" style={{ display: "flex", flexDirection: "column", gap: "20px", lineHeight: 1.7, padding: "36px 32px" }}>
+        <div className="section-label" style={{ marginBottom: "0" }}>
+          Legal Documentation
+        </div>
+        <h1 style={{ fontSize: "clamp(34px, 4.5vw, 52px)", letterSpacing: "-2px", marginBottom: "4px" }}>
+          Terms &amp; Conditions
+        </h1>
         <p style={{ color: "var(--muted)", fontSize: "14px", margin: 0 }}>
           Last Updated: December 1, 2026
         </p>
@@ -94,18 +94,16 @@ export default function TermsPage() {
         <p>
           Updates and APK releases are published on{" "}
           <a
-            href="https://github.com/ikykalok/File-App/releases"
+            href="https://github.com/ikykalok/File-Website-And-APK/releases"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "var(--accent)", textDecoration: "underline", fontWeight: 600 }}
+            style={{ textDecoration: "underline", fontWeight: 600 }}
           >
             GitHub Releases
           </a>
           . Features may be added, modified, or removed in future versions.
         </p>
       </article>
-      </main>
-      <SiteFooter />
-    </>
+    </main>
   );
 }

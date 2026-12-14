@@ -37,7 +37,16 @@ export function BlogIndexClient({
   return (
     <div>
       {/* Search & Category Filters */}
-      <div className="blog-filter-box glass-tier-1">
+      <div
+        className="neo-card"
+        style={{
+          padding: "22px",
+          marginBottom: "28px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "14px",
+        }}
+      >
         <input
           type="search"
           value={query}
@@ -47,7 +56,7 @@ export function BlogIndexClient({
           }}
           placeholder="Search guides, Android errors, storage tips, or topics..."
           aria-label="Search blog posts"
-          className="blog-search-input"
+          className="neo-search-input"
         />
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
           {["All", ...categories].map((cat) => {
@@ -60,58 +69,65 @@ export function BlogIndexClient({
                   setActiveCategory(cat);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className={`filter-pill ${active ? "active" : ""}`}
+                className={`neo-chip ${active ? "active" : ""}`}
               >
                 {cat}
               </button>
             );
           })}
         </div>
-        <div style={{ fontSize: "13px", color: "var(--muted)", fontWeight: 500 }}>
-          Showing {visiblePosts.length} of {filtered.length} guides
+        <div style={{ fontSize: "13px", color: "var(--muted)", fontWeight: 600 }}>
+          Showing {visiblePosts.length} of {filtered.length} articles
         </div>
       </div>
 
       {/* Post Grid */}
       {visiblePosts.length === 0 ? (
         <div
-          className="doc-card"
           style={{
-            padding: "56px 24px",
+            background: "var(--offwhite)",
+            border: "1.5px solid var(--ink)",
+            borderRadius: "22px",
+            padding: "48px 24px",
             textAlign: "center",
           }}
         >
-          <h2 style={{ fontSize: "22px", fontWeight: 700, marginBottom: "8px" }}>
+          <h2 style={{ fontSize: "22px", fontWeight: 800, marginBottom: "8px" }}>
             No matching guides found
           </h2>
-          <p style={{ color: "var(--muted)", margin: "0 0 18px" }}>
+          <p style={{ color: "var(--muted)", margin: 0 }}>
             Try another keyword or switch back to All categories.
           </p>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => {
-              setQuery("");
-              setActiveCategory("All");
-              setVisibleCount(PAGE_SIZE);
-            }}
-          >
-            Reset filters
-          </button>
         </div>
       ) : (
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(310px, 1fr))",
-            gap: "18px",
+            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+            gap: "20px",
           }}
         >
-          {visiblePosts.map((post) => (
+          {visiblePosts.map((post, idx) => {
+            const bg =
+              idx % 3 === 0
+                ? "var(--offwhite)"
+                : idx % 3 === 1
+                ? "var(--lavender)"
+                : "var(--yellow)";
+            return (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="blog-card"
+                className="neo-card neo-card-interactive"
+                style={{
+                  background: bg,
+                  padding: "24px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: "14px",
+                  textDecoration: "none",
+                }}
               >
                 <div>
                   <div
@@ -120,38 +136,36 @@ export function BlogIndexClient({
                       justifyContent: "space-between",
                       alignItems: "center",
                       gap: "8px",
-                      marginBottom: "12px",
+                      marginBottom: "10px",
                     }}
                   >
                     <span
                       style={{
-                        fontSize: "11.5px",
-                        fontWeight: 600,
-                        padding: "4px 10px",
+                        fontSize: "11px",
+                        fontWeight: 800,
+                        padding: "3px 10px",
                         borderRadius: "999px",
-                        border: "1px solid var(--border)",
-                        background: "var(--surface)",
-                        color: "var(--ink-secondary)",
+                        border: "1.5px solid var(--ink)",
+                        background: "#FFFFFF",
                       }}
                     >
                       {post.category}
                     </span>
-                    <span style={{ fontSize: "12px", fontWeight: 500, color: "var(--muted)" }}>
+                    <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--muted)" }}>
                       {post.readingTime}
                     </span>
                   </div>
                   <h2
                     style={{
-                      fontSize: "18.5px",
-                      fontWeight: 700,
-                      lineHeight: 1.3,
-                      letterSpacing: "-0.02em",
+                      fontSize: "19px",
+                      fontWeight: 800,
+                      lineHeight: 1.25,
                       marginBottom: "8px",
                     }}
                   >
                     {post.title}
                   </h2>
-                  <p style={{ fontSize: "14px", color: "var(--muted)", margin: 0, lineHeight: 1.6 }}>
+                  <p style={{ fontSize: "14px", color: "var(--muted)", margin: 0, lineHeight: 1.55 }}>
                     {post.description}
                   </p>
                 </div>
@@ -160,18 +174,18 @@ export function BlogIndexClient({
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    fontSize: "12.5px",
-                    fontWeight: 600,
-                    paddingTop: "12px",
-                    borderTop: "1px solid var(--border)",
-                    color: "var(--ink-secondary)",
+                    fontSize: "12px",
+                    fontWeight: 700,
+                    paddingTop: "10px",
+                    borderTop: "1.5px solid rgba(23, 21, 18, 0.12)",
                   }}
                 >
-                  <span style={{ color: "var(--muted)", fontWeight: 500 }}>{post.date}</span>
-                  <span style={{ color: "var(--accent)" }}>Read guide &rarr;</span>
+                  <span>{post.date}</span>
+                  <span>Read guide &rarr;</span>
                 </div>
               </Link>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -180,7 +194,7 @@ export function BlogIndexClient({
         <div style={{ textAlign: "center", marginTop: "36px" }}>
           <button
             type="button"
-            className="btn btn-primary"
+            className="button"
             onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
           >
             Load more articles ({filtered.length - visibleCount} remaining)
