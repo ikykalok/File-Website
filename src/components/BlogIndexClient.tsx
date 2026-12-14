@@ -110,10 +110,10 @@ export function BlogIndexClient({
           {visiblePosts.map((post, idx) => {
             const bg =
               idx % 3 === 0
-                ? "var(--offwhite)"
+                ? "#FFFFFF"
                 : idx % 3 === 1
-                ? "var(--lavender)"
-                : "var(--yellow)";
+                ? "#EAE3FF"
+                : "#FFF6D6";
             return (
               <Link
                 key={post.slug}
@@ -145,7 +145,7 @@ export function BlogIndexClient({
                         fontWeight: 800,
                         padding: "3px 10px",
                         borderRadius: "999px",
-                        border: "1.5px solid var(--ink)",
+                        border: "1px solid #EAE6DD",
                         background: "#FFFFFF",
                       }}
                     >

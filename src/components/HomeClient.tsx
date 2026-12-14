@@ -215,39 +215,43 @@ const features = [
     icon: "folder" as IconName,
     title: "Internal storage & SD cards in one view",
     text: "Browse, copy, move, batch-rename, and sort local folders, SD cards, and hidden files without switching apps.",
-    tone: "violet",
-    wide: true,
+    tone: "pastel-lavender",
+    bentoClass: "bento-m-2 bento-d-2",
   },
   {
     icon: "cloud" as IconName,
     title: "7 cloud drives connected",
     text: "Link Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex directly from your phone.",
-    tone: "blue",
+    tone: "pastel-pink",
+    bentoClass: "bento-m-1 bento-d-1",
   },
   {
     icon: "storage" as IconName,
     title: "Visual storage analysis",
     text: "Spot oversized videos, duplicate media, and old APK installers in Downloads before your storage fills up.",
-    tone: "peach",
+    tone: "pastel-sky",
+    bentoClass: "bento-m-1 bento-d-1",
   },
   {
     icon: "network" as IconName,
     title: "Wireless PC & NAS transfers",
     text: "Move photos and folders over local Wi-Fi using SMB, FTP, SFTP, and WebDAV without a USB cable.",
-    tone: "mint",
+    tone: "pastel-peach",
+    bentoClass: "bento-m-1 bento-d-2",
   },
   {
     icon: "file" as IconName,
     title: "6 built-in offline viewers",
     text: "Open images, PDFs, audio, video, text or code files, ZIP/JAR archives, and APK or Split APK packages inside My File.",
-    tone: "yellow",
-    wide: true,
+    tone: "pastel-butter",
+    bentoClass: "bento-m-1 bento-d-2",
   },
   {
     icon: "shield" as IconName,
     title: "Private by design",
     text: "Your file activity stays on your Android device. Use every local feature offline with no account or tracking.",
-    tone: "pink",
+    tone: "pastel-mint",
+    bentoClass: "bento-m-2 bento-d-1",
   },
 ];
 
@@ -469,19 +473,16 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
           <div className="feature-grid">
             {features.map((feature) => (
               <article
-                className={`feature-card ${feature.tone} ${feature.wide ? "wide" : ""}`}
+                className={`feature-card ${feature.tone} ${feature.bentoClass}`}
                 key={feature.title}
               >
                 <div className="feature-icon">
-                  <Icon name={feature.icon} size={25} />
+                  <Icon name={feature.icon} size={24} />
                 </div>
                 <div>
                   <h3>{feature.title}</h3>
                   <p>{feature.text}</p>
                 </div>
-                <span className="card-arrow" aria-hidden="true">
-                  <Icon name="arrow" size={18} />
-                </span>
               </article>
             ))}
           </div>
@@ -664,14 +665,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
 
         <section className="section faq" id="faq">
           <div className="faq-header">
-            <div className="section-label">Questions</div>
-            <h2>
-              Straight <em>answers.</em>
-            </h2>
-            <p style={{ color: "var(--muted)", marginTop: "12px", fontSize: "15px" }}>
-              Everything you need to know about downloading My File APK, supported Android versions
-              (5.0+), cloud drives, and offline privacy.
-            </p>
+            <h2>Straight answers</h2>
           </div>
           <div className="faq-list">
             {HOME_FAQS.map(({ question, answer }, index) => {

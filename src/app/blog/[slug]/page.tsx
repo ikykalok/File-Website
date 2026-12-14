@@ -172,8 +172,8 @@ export default async function BlogPostPage({
               fontWeight: 800,
               padding: "4px 12px",
               borderRadius: "999px",
-              background: "var(--yellow)",
-              border: "1.5px solid var(--ink)",
+              background: "#FFF6D6",
+              border: "1px solid #F3E4A8",
             }}
           >
             {post.category}
@@ -195,7 +195,8 @@ export default async function BlogPostPage({
         <aside
           className="neo-card"
           style={{
-            background: "var(--lavender)",
+            background: "#EAE3FF",
+            borderColor: "#DDD2FE",
             padding: "22px 26px",
             marginBottom: "32px",
           }}
@@ -234,7 +235,8 @@ export default async function BlogPostPage({
         className="neo-card"
         style={{
           marginTop: "36px",
-          background: "var(--yellow)",
+          background: "#FFF6D6",
+          borderColor: "#F3E4A8",
           padding: "28px",
           display: "flex",
           justifyContent: "space-between",
