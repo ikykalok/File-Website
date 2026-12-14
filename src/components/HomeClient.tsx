@@ -238,7 +238,7 @@ export function HomeClient({
       <SiteHeader apkDownloadUrl={stats.apkDownloadUrl} />
 
       <main id="top">
-        <section className="hero section">
+        <section className="hero section hero-pastel-stage">
           <div className="hero-copy">
             <div className="hero-brand-showcase hero-enter">
               <div className="hero-app-squircle">
@@ -279,13 +279,13 @@ export function HomeClient({
               </a>
             </div>
             <div className="hero-pills-row hero-enter-delay-3">
-              <span className="hero-cap-pill">
+              <span className="hero-cap-pill pill-sky">
                 <span className="status-dot" aria-hidden="true" />
                 {versionLabel}
                 {dateLabel ? ` · ${dateLabel}` : ""}
               </span>
-              <span className="hero-cap-pill">100% Offline</span>
-              <span className="hero-cap-pill">Ad-Free</span>
+              <span className="hero-cap-pill pill-mint">100% Offline</span>
+              <span className="hero-cap-pill pill-lavender">Ad-Free</span>
               <span className="hero-cap-pill">Open Source</span>
               <span className="hero-cap-pill">Android 5.0+</span>
             </div>

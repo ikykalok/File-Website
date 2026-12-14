@@ -10,7 +10,7 @@ interface SiteHeaderProps {
 }
 
 const NAV_ITEMS = [
-  { label: "Home", href: "/" },
+  { label: "Overview", href: "/" },
   { label: "Features", href: "/#features" },
   { label: "Preview", href: "/#experience" },
   { label: "Blog", href: "/blog" },
@@ -104,7 +104,7 @@ export function SiteHeader({ apkDownloadUrl = GITHUB_LATEST_RELEASE_FALLBACK }: 
 
   return (
     <header className={`lg-nav-shell ${scrolled ? "is-scrolled" : ""}`}>
-      <nav className="lg-navbar" aria-label="Primary navigation">
+      <nav className="lg-navbar" data-tone="light" aria-label="Primary navigation">
         <SiteLogo href="/" />
 
         <div

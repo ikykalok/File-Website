@@ -150,7 +150,7 @@ export function AboutSupportSection({
                   href={apkDownloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-secondary about-btn-neutral"
+                  className="btn btn-primary about-btn-neutral"
                 >
                   <svg
                     width="16"
@@ -173,7 +173,7 @@ export function AboutSupportSection({
                   href="https://buymeacoffee.com/ikyk"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-primary about-btn-yellow"
+                  className="btn pill-butter about-btn-yellow"
                 >
                   <svg
                     width="16"
