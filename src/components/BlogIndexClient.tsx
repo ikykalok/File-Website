@@ -37,7 +37,7 @@ export function BlogIndexClient({
   return (
     <div>
       {/* Search & Category Filters */}
-      <div className="blog-filter-box">
+      <div className="blog-filter-box glass-tier-1">
         <input
           type="search"
           value={query}
@@ -107,21 +107,11 @@ export function BlogIndexClient({
             gap: "18px",
           }}
         >
-          {visiblePosts.map((post, idx) => {
-            const tint =
-              idx % 3 === 0
-                ? "var(--pastel-sky)"
-                : idx % 3 === 1
-                ? "var(--pastel-iris)"
-                : "var(--pastel-mint)";
-            return (
+          {visiblePosts.map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
                 className="blog-card"
-                style={{
-                  background: `linear-gradient(180deg, #FFFFFF 0%, ${tint} 100%)`,
-                }}
               >
                 <div>
                   <div
@@ -181,8 +171,7 @@ export function BlogIndexClient({
                   <span style={{ color: "var(--accent)" }}>Read guide &rarr;</span>
                 </div>
               </Link>
-            );
-          })}
+          ))}
         </div>
       )}
 

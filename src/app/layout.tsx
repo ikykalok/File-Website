@@ -85,12 +85,19 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
         />
         <link rel="preload" as="image" href={SITE_LOGO_PATH} />
         <link rel="icon" type="image/png" href={SITE_LOGO_PATH} />
       </head>
-      <body>{children}</body>
+      <body>
+        <div className="ambient-canvas" aria-hidden="true">
+          <div className="ambient-orb orb-1" />
+          <div className="ambient-orb orb-2" />
+          <div className="ambient-orb orb-3" />
+        </div>
+        {children}
+      </body>
     </html>
   );
 }

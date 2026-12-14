@@ -198,17 +198,24 @@ const features = [
   },
 ];
 
-export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
+export function HomeClient({
+  initialStats,
+  initialRelease,
+}: {
+  initialStats?: ReleaseStats;
+  initialRelease?: ReleaseStats;
+}) {
   const [openFaq, setOpenFaq] = useState(0);
   const [stats, setStats] = useState<ReleaseStats>(
-    initialStats ?? {
-      stars: null,
-      totalApkDownloads: null,
-      latestVersion: null,
-      latestReleaseDate: null,
-      publishedReleasesCount: null,
-      apkDownloadUrl: GITHUB_LATEST_RELEASE_FALLBACK,
-    }
+    initialStats ??
+      initialRelease ?? {
+        stars: null,
+        totalApkDownloads: null,
+        latestVersion: null,
+        latestReleaseDate: null,
+        publishedReleasesCount: null,
+        apkDownloadUrl: GITHUB_LATEST_RELEASE_FALLBACK,
+      }
   );
 
   useEffect(() => {
@@ -233,8 +240,18 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
       <main id="top">
         <section className="hero section">
           <div className="hero-copy">
-            <div className="eyebrow hero-enter">
-              <Icon name="sparkles" size={14} /> Free, offline-first Android file manager
+            <div className="hero-brand-showcase hero-enter">
+              <div className="hero-app-squircle">
+                <img
+                  src="/assets/my-file-logo.png?v=2"
+                  alt="My File Android app icon"
+                  width={44}
+                  height={44}
+                />
+              </div>
+              <div className="eyebrow" style={{ marginBottom: 0 }}>
+                <Icon name="sparkles" size={14} /> Free, offline-first Android file manager
+              </div>
             </div>
             <h1 className="hero-enter-delay-1">
               Everything you need.
@@ -258,31 +275,39 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
                 <span>
                   <Icon name="play" size={14} />
                 </span>{" "}
-                See how it works
+                Explore Preview
               </a>
             </div>
-            <div className="hero-note hero-enter-delay-3">
-              <span className="status-dot" aria-hidden="true" />
-              <span>
-                <strong>{versionLabel}</strong>
-                {dateLabel ? ` · Released ${dateLabel}` : " · Android 5.0+ · Signed GitHub APK"}
+            <div className="hero-pills-row hero-enter-delay-3">
+              <span className="hero-cap-pill">
+                <span className="status-dot" aria-hidden="true" />
+                {versionLabel}
+                {dateLabel ? ` · ${dateLabel}` : ""}
               </span>
+              <span className="hero-cap-pill">100% Offline</span>
+              <span className="hero-cap-pill">Ad-Free</span>
+              <span className="hero-cap-pill">Open Source</span>
+              <span className="hero-cap-pill">Android 5.0+</span>
             </div>
           </div>
 
           <div className="hero-visual hero-enter-delay-2">
-            <div className="preview-caption">
+            <div style={{ textAlign: "center" }}>
               <span className="section-label neutral" style={{ marginBottom: "6px" }}>
                 Interactive Preview
               </span>
-              <p>Explore 23 interactive My File screens right here. No installation required.</p>
+              <p style={{ fontSize: "13px", color: "var(--muted)", margin: 0 }}>
+                Explore 23 interactive My File screens right here. No installation required.
+              </p>
             </div>
-            <InteractiveAppPreview />
+            <div className="preview-glass-frame">
+              <InteractiveAppPreview />
+            </div>
           </div>
         </section>
 
         <Reveal>
-          <section className="trust-strip" aria-label="Release and project metrics">
+          <section className="trust-strip glass-tier-1" aria-label="Release and project metrics">
             <div>
               <strong>{stats.stars !== null ? stats.stars.toLocaleString() : "—"}</strong>
               <span>GitHub stars</span>
@@ -343,7 +368,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
 
         <section className="experience-wrap" id="experience">
           <Reveal>
-            <div className="section experience">
+            <div className="section experience glass-tier-1">
               <div className="experience-copy">
                 <div className="section-label">Effortless by default</div>
                 <h2>
@@ -385,7 +410,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
                   Download latest APK <Icon name="arrow" size={16} />
                 </a>
               </div>
-              <div className="organize-panel">
+              <div className="organize-panel glass-tier-2">
                 <div className="organize-head">
                   <div>
                     <small>Storage Analysis</small>
@@ -448,7 +473,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
 
         <section className="section open-source" id="open-source">
           <Reveal>
-            <div className="source-card">
+            <div className="source-card glass-tier-1">
               <div className="source-copy">
                 <span className="source-icon">
                   <Icon name="code" size={22} />
@@ -478,7 +503,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
                   </Link>
                 </div>
               </div>
-              <div className="code-window">
+              <div className="code-window glass-tier-2">
                 <div className="code-top">
                   <i />
                   <i />
@@ -521,7 +546,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
               It’s rare to find an app this capable that also feels this <em>thoughtful.</em> My
               files finally make sense.
             </blockquote>
-            <div className="quote-person">
+            <div className="quote-person glass-tier-2">
               <span>AK</span>
               <div>
                 <strong>Arjun K.</strong>
@@ -574,7 +599,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
 
         <section className="section download" id="download">
           <Reveal>
-            <div className="download-card">
+            <div className="download-card glass-tier-1">
               <span className="download-logo" style={{ overflow: "hidden", padding: 0 }}>
                 <img
                   src="/assets/my-file-logo.png?v=2"

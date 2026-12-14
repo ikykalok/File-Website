@@ -1,5 +1,5 @@
 import { HomeClient } from "@/components/HomeClient";
-import { getLatestApkRelease } from "@/lib/github-release";
+import { GITHUB_LATEST_RELEASE_FALLBACK } from "@/lib/github";
 import {
   DEVELOPER,
   HOME_FAQS,
@@ -9,11 +9,7 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-export const revalidate = 300;
-
-export default async function HomePage() {
-  const initialRelease = await getLatestApkRelease();
-
+export default function HomePage() {
   const schemaGraph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -47,9 +43,9 @@ export default async function HomePage() {
         applicationCategory: "UtilitiesApplication",
         description: SITE_DESCRIPTION,
         url: SITE_URL,
-        downloadUrl: initialRelease.downloadUrl,
-        installUrl: initialRelease.downloadUrl,
-        ...(initialRelease.version ? { softwareVersion: initialRelease.version } : {}),
+        downloadUrl: GITHUB_LATEST_RELEASE_FALLBACK,
+        installUrl: GITHUB_LATEST_RELEASE_FALLBACK,
+        codeRepository: DEVELOPER.appRepoUrl,
         image: SITE_LOGO_URL,
         screenshot: `${SITE_URL}/assets/screenshots/18003.png`,
         author: { "@id": `${SITE_URL}/#person` },
@@ -103,7 +99,7 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
       />
-      <HomeClient initialRelease={initialRelease} />
+      <HomeClient />
     </>
   );
 }

@@ -1,12 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { GITHUB_LATEST_RELEASE_FALLBACK, GITHUB_REPO_URL } from "@/lib/github";
 
 interface SiteHeaderProps {
   apkDownloadUrl?: string;
 }
+
+const NAV_ITEMS = [
+  { label: "Home", href: "/" },
+  { label: "Features", href: "/#features" },
+  { label: "Preview", href: "/#experience" },
+  { label: "Blog", href: "/blog" },
+  { label: "FAQ", href: "/#faq" },
+] as const;
 
 export function SiteLogo({ href = "/" }: { href?: string }) {
   return (
@@ -14,8 +23,8 @@ export function SiteLogo({ href = "/" }: { href?: string }) {
       <img
         src="/assets/my-file-logo.png?v=2"
         alt="My File Android File Manager icon"
-        width={36}
-        height={36}
+        width={34}
+        height={34}
         className="brand-icon"
       />
       <span className="brand-wordmark">
@@ -26,8 +35,65 @@ export function SiteLogo({ href = "/" }: { href?: string }) {
 }
 
 export function SiteHeader({ apkDownloadUrl = GITHUB_LATEST_RELEASE_FALLBACK }: SiteHeaderProps) {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const initialIndex = pathname?.startsWith("/blog") ? 3 : 0;
+  const [activeIndex, setActiveIndex] = useState<number>(initialIndex);
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  });
+
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const linkRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+
+  useEffect(() => {
+    setActiveIndex(pathname?.startsWith("/blog") ? 3 : 0);
+  }, [pathname]);
+
+  const moveIndicatorTo = useCallback((index: number) => {
+    const track = trackRef.current;
+    const target = linkRefs.current[index];
+    if (!track || !target) return;
+    const trackRect = track.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    setPillStyle({
+      left: targetRect.left - trackRect.left,
+      width: targetRect.width,
+      opacity: 1,
+    });
+  }, []);
+
+  const refresh = useCallback(() => {
+    moveIndicatorTo(activeIndex);
+  }, [activeIndex, moveIndicatorTo]);
+
+  const setCurrent = useCallback(
+    (index: number) => {
+      setActiveIndex(index);
+      moveIndicatorTo(index);
+    },
+    [moveIndicatorTo]
+  );
+
+  useEffect(() => {
+    refresh();
+    const track = trackRef.current;
+    let ro: ResizeObserver | null = null;
+    if (track && typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => refresh());
+      ro.observe(track);
+    }
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(() => refresh()).catch(() => {});
+    }
+    return () => {
+      ro?.disconnect();
+    };
+  }, [refresh]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -37,46 +103,43 @@ export function SiteHeader({ apkDownloadUrl = GITHUB_LATEST_RELEASE_FALLBACK }: 
   }, []);
 
   return (
-    <header className={`nav-shell ${scrolled ? "is-scrolled" : ""}`}>
-      <nav className="nav-bar" aria-label="Primary navigation">
+    <header className={`lg-nav-shell ${scrolled ? "is-scrolled" : ""}`}>
+      <nav className="lg-navbar" aria-label="Primary navigation">
         <SiteLogo href="/" />
 
-        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <Link href="/#features" onClick={() => setMenuOpen(false)}>
-            Features
-          </Link>
-          <Link href="/#experience" onClick={() => setMenuOpen(false)}>
-            Storage
-          </Link>
-          <Link href="/#faq" onClick={() => setMenuOpen(false)}>
-            FAQ
-          </Link>
-          <Link href="/blog" onClick={() => setMenuOpen(false)}>
-            Blog
-          </Link>
-          <Link href="/#open-source" onClick={() => setMenuOpen(false)}>
-            Open source
-          </Link>
-          <div className="nav-mobile-actions">
-            <a
-              className="btn btn-secondary"
-              href={GITHUB_REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-            >
-              GitHub
-            </a>
-            <a
-              className="btn btn-primary"
-              href={apkDownloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-            >
-              Download APK
-            </a>
-          </div>
+        <div
+          ref={trackRef}
+          className="lg-nav-track"
+          onPointerLeave={() => moveIndicatorTo(activeIndex)}
+        >
+          <span
+            className="lg-indicator"
+            aria-hidden="true"
+            style={{
+              transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+              width: `${pillStyle.width}px`,
+              opacity: pillStyle.opacity,
+            }}
+          />
+          {NAV_ITEMS.map((item, idx) => {
+            const isCurrent = activeIndex === idx;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                ref={(el) => {
+                  linkRefs.current[idx] = el;
+                }}
+                className="lg-nav-link"
+                aria-current={isCurrent ? "page" : undefined}
+                onPointerEnter={() => moveIndicatorTo(idx)}
+                onFocus={() => moveIndicatorTo(idx)}
+                onClick={() => setCurrent(idx)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="nav-actions">
@@ -87,8 +150,8 @@ export function SiteHeader({ apkDownloadUrl = GITHUB_LATEST_RELEASE_FALLBACK }: 
             rel="noopener noreferrer"
           >
             <svg
-              width="16"
-              height="16"
+              width="15"
+              height="15"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -107,10 +170,10 @@ export function SiteHeader({ apkDownloadUrl = GITHUB_LATEST_RELEASE_FALLBACK }: 
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>Get the app</span>
+            <span>Download</span>
             <svg
-              width="15"
-              height="15"
+              width="14"
+              height="14"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -130,15 +193,16 @@ export function SiteHeader({ apkDownloadUrl = GITHUB_LATEST_RELEASE_FALLBACK }: 
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
+          aria-controls="mobile-nav-sheet"
           type="button"
         >
           <svg
-            width="20"
-            height="20"
+            width="19"
+            height="19"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="1.9"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
@@ -158,6 +222,46 @@ export function SiteHeader({ apkDownloadUrl = GITHUB_LATEST_RELEASE_FALLBACK }: 
           </svg>
         </button>
       </nav>
+
+      {menuOpen && (
+        <div id="mobile-nav-sheet" className="lg-mobile-sheet" role="dialog" aria-label="Mobile menu">
+          <div className="lg-mobile-links">
+            {NAV_ITEMS.map((item, idx) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={activeIndex === idx ? "page" : undefined}
+                onClick={() => {
+                  setCurrent(idx);
+                  setMenuOpen(false);
+                }}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <div className="lg-mobile-actions">
+            <a
+              className="btn btn-secondary btn-sm"
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+            >
+              GitHub
+            </a>
+            <a
+              className="btn btn-primary btn-sm"
+              href={apkDownloadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+            >
+              Download APK
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

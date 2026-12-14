@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function DonatePage() {
   useEffect(() => {
@@ -67,24 +69,28 @@ export default function DonatePage() {
   }, []);
 
   return (
-    <main className="donate-wrapper">
-      <h1 style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0,0,0,0)" }}>
-        Support My File Development
-      </h1>
-      <div className="card">
-        <p>Taking you to the support page...</p>
+    <>
+      <SiteHeader />
+      <main className="donate-wrapper">
+        <h1 style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0,0,0,0)" }}>
+          Support My File Development
+        </h1>
+        <div className="card">
+          <p>Taking you to the support page...</p>
 
-        <div className="progress-container">
-          <div className="progress-bar" id="progress-bar"></div>
-        </div>
-        <div className="redirect-text">
-          Redirecting in <span id="countdown">5</span>s...
-        </div>
+          <div className="progress-container">
+            <div className="progress-bar" id="progress-bar"></div>
+          </div>
+          <div className="redirect-text">
+            Redirecting in <span id="countdown">5</span>s...
+          </div>
 
-        <button id="skip-btn" type="button" className="pill-btn pill-btn-primary">
-          Skip &rarr;
-        </button>
-      </div>
-    </main>
+          <button id="skip-btn" type="button" className="btn btn-primary ripple">
+            Skip
+          </button>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

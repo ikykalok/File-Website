@@ -43,7 +43,7 @@ export function AboutSupportSection({
       <Reveal>
         <div className="about-support-grid">
           {/* Left Card: About */}
-          <article className="about-support-card">
+          <article className="about-support-card glass-tier-2">
             <div>
               <div className="about-support-badge badge-lavender">
                 <svg
@@ -119,7 +119,7 @@ export function AboutSupportSection({
           </article>
 
           {/* Right Card: Support & Download */}
-          <article className="about-support-card">
+          <article className="about-support-card glass-tier-2">
             <div>
               <div className="about-support-badge badge-pink">
                 <svg

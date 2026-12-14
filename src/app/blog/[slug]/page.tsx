@@ -233,13 +233,11 @@ export default async function BlogPostPage({
 
         {/* CTA */}
         <section
+          className="glass-tier-1"
           style={{
             marginTop: "32px",
-            background: "linear-gradient(135deg, #FFFFFF 0%, var(--pastel-sky) 100%)",
-            border: "1px solid var(--border)",
             borderRadius: "var(--radius-lg)",
             padding: "28px",
-            boxShadow: "var(--shadow-sm)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
