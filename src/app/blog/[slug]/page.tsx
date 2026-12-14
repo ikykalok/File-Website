@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/lib/blog";
-import { getLatestApkRelease } from "@/lib/github-release";
+import { GITHUB_LATEST_RELEASE_FALLBACK } from "@/lib/github";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { DEVELOPER, SITE_LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
-
-export const revalidate = 300;
 
 export function generateStaticParams() {
   return getAllPostSlugs().map((slug) => ({ slug }));
@@ -68,7 +68,6 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const related = getRelatedPosts(post, 6);
-  const release = await getLatestApkRelease();
   const postUrl = `${SITE_URL}/blog/${post.slug}`;
 
   const graphItems: Record<string, unknown>[] = [
@@ -88,12 +87,7 @@ export default async function BlogPostPage({
         "@type": "Person",
         name: post.author === "My File Team" ? DEVELOPER.name : post.author,
         url: DEVELOPER.githubUrl,
-        sameAs: [
-          DEVELOPER.githubUrl,
-          DEVELOPER.appRepoUrl,
-          DEVELOPER.websiteRepoUrl,
-          DEVELOPER.instagramUrl,
-        ],
+        sameAs: [DEVELOPER.githubUrl, DEVELOPER.repoUrl, DEVELOPER.instagramUrl],
       },
       publisher: {
         "@type": "Organization",
@@ -139,191 +133,171 @@ export default async function BlogPostPage({
   };
 
   return (
-    <main className="section" style={{ maxWidth: "920px", paddingBlock: "48px 96px" }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
-      />
+    <>
+      <SiteHeader />
+      <main className="section" style={{ maxWidth: "880px", paddingBlock: "40px 88px" }}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
+        />
 
-      {/* Breadcrumbs */}
-      <nav
-        aria-label="Breadcrumb"
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "8px",
-          fontSize: "13px",
-          fontWeight: 500,
-          color: "var(--muted)",
-          marginBottom: "24px",
-        }}
-      >
-        <Link href="/">Home</Link>
-        <span>/</span>
-        <Link href="/blog">Blog</Link>
-        <span>/</span>
-        <span style={{ color: "var(--ink)" }}>{post.category}</span>
-      </nav>
-
-      {/* Article Header */}
-      <header
-        style={{
-          background: "var(--surface)",
-          border: "1px solid var(--hairline)",
-          borderRadius: "24px",
-          padding: "32px",
-          marginBottom: "28px",
-        }}
-      >
-        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "14px", alignItems: "center" }}>
-          <span
-            style={{
-              fontSize: "11px",
-              fontWeight: 600,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              padding: "4px 12px",
-              borderRadius: "999px",
-              background: "var(--canvas)",
-              border: "1px solid var(--hairline)",
-              color: "var(--ink)",
-            }}
-          >
-            {post.category}
-          </span>
-          <span style={{ fontSize: "12px", color: "var(--muted)" }}>
-            {post.readingTime} · Updated {post.updatedAt}
-          </span>
-        </div>
-        <h1
+        {/* Breadcrumbs */}
+        <nav
+          aria-label="Breadcrumb"
           style={{
-            fontSize: "clamp(28px, 4vw, 42px)",
-            fontWeight: 400,
-            lineHeight: 1.15,
-            letterSpacing: "-0.02em",
-            margin: "0 0 14px",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "8px",
+            fontSize: "13px",
+            fontWeight: 600,
+            color: "var(--muted)",
+            marginBottom: "20px",
           }}
         >
-          {post.title}
-        </h1>
-        <p style={{ fontSize: "17px", color: "var(--muted)", lineHeight: 1.65, margin: 0 }}>
-          {post.description}
-        </p>
-      </header>
+          <Link href="/">Home</Link>
+          <span>/</span>
+          <Link href="/blog">Blog</Link>
+          <span>/</span>
+          <span style={{ color: "var(--ink)" }}>{post.category}</span>
+        </nav>
 
-      {/* Table of Contents */}
-      {post.headings.length > 0 && (
-        <aside
-          style={{
-            background: "var(--surface)",
-            border: "1px solid var(--hairline)",
-            borderRadius: "20px",
-            padding: "20px 24px",
-            marginBottom: "28px",
-          }}
-        >
-          <strong style={{ display: "block", fontSize: "13px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "10px" }}>
-            In this guide
-          </strong>
-          <ul style={{ margin: 0, paddingLeft: "18px", display: "grid", gap: "6px", fontSize: "14px" }}>
-            {post.headings
-              .filter((h) => h.level === 2)
-              .map((h) => (
-                <li key={h.id}>
-                  <a href={`#${h.id}`} style={{ fontWeight: 500, textDecoration: "underline", color: "var(--moss)" }}>
-                    {h.text}
-                  </a>
-                </li>
-              ))}
-          </ul>
-        </aside>
-      )}
-
-      {/* MDX Body */}
-      <article
-        className="blog-prose"
-        style={{
-          background: "var(--surface)",
-          border: "1px solid var(--hairline)",
-          borderRadius: "24px",
-          padding: "32px",
-          lineHeight: 1.75,
-          fontSize: "16px",
-        }}
-      >
-        <MDXRemote source={post.content} />
-      </article>
-
-      {/* CTA */}
-      <section
-        style={{
-          marginTop: "36px",
-          background: "var(--surface)",
-          border: "1px solid var(--hairline)",
-          borderRadius: "24px",
-          padding: "28px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "16px",
-        }}
-      >
-        <div>
-          <strong style={{ display: "block", fontSize: "20px", fontWeight: 500, marginBottom: "4px" }}>
-            Manage your Android files faster with My File
-          </strong>
-          <span style={{ fontSize: "14px", color: "var(--muted)" }}>
-            Clean storage analysis, built-in viewers, cloud drives, and local network access.
-          </span>
-        </div>
-        <a
-          href={release.downloadUrl}
-          className="pill-btn pill-btn-primary"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {release.hasApk ? "Download APK" : "Download App"} &rarr;
-        </a>
-      </section>
-
-      {/* Related Posts */}
-      {related.length > 0 && (
-        <section style={{ marginTop: "48px" }}>
-          <h2 style={{ fontSize: "26px", fontWeight: 400, letterSpacing: "-0.02em", marginBottom: "18px" }}>
-            Related guides
-          </h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-              gap: "16px",
-            }}
-          >
-            {related.map((r) => (
-              <Link
-                key={r.slug}
-                href={`/blog/${r.slug}`}
-                style={{
-                  background: "var(--surface)",
-                  border: "1px solid var(--hairline)",
-                  borderRadius: "18px",
-                  padding: "20px",
-                  textDecoration: "none",
-                }}
-              >
-                <span style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)" }}>
-                  {r.category}
-                </span>
-                <h3 style={{ fontSize: "16px", fontWeight: 500, marginTop: "8px", marginBottom: "8px", color: "var(--ink)" }}>
-                  {r.title}
-                </h3>
-                <span style={{ fontSize: "12px", fontWeight: 500, color: "var(--moss)" }}>Read &rarr;</span>
-              </Link>
-            ))}
+        {/* Article Header */}
+        <header className="doc-card" style={{ marginBottom: "24px" }}>
+          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center", marginBottom: "14px" }}>
+            <span className="section-label" style={{ marginBottom: 0 }}>
+              {post.category}
+            </span>
+            <span style={{ fontSize: "13px", fontWeight: 500, color: "var(--muted)" }}>
+              {post.readingTime} · Updated {post.updatedAt}
+            </span>
           </div>
+          <h1
+            style={{
+              fontSize: "clamp(28px, 4vw, 42px)",
+              lineHeight: 1.14,
+              letterSpacing: "-0.03em",
+              fontWeight: 800,
+              marginBottom: "14px",
+            }}
+          >
+            {post.title}
+          </h1>
+          <p style={{ fontSize: "17px", color: "var(--muted)", lineHeight: 1.65, margin: 0 }}>
+            {post.description}
+          </p>
+        </header>
+
+        {/* Table of Contents */}
+        {post.headings.length > 0 && (
+          <aside
+            style={{
+              background: "var(--accent-soft)",
+              border: "1px solid var(--accent-border)",
+              borderRadius: "var(--radius-lg)",
+              padding: "20px 24px",
+              marginBottom: "24px",
+            }}
+          >
+            <strong
+              style={{
+                display: "block",
+                fontSize: "13.5px",
+                fontWeight: 700,
+                color: "var(--accent)",
+                marginBottom: "10px",
+              }}
+            >
+              In this guide
+            </strong>
+            <ul style={{ margin: 0, paddingLeft: "18px", display: "grid", gap: "6px", fontSize: "14px" }}>
+              {post.headings
+                .filter((h) => h.level === 2)
+                .map((h) => (
+                  <li key={h.id}>
+                    <a
+                      href={`#${h.id}`}
+                      style={{ fontWeight: 500, color: "var(--ink-secondary)", textDecoration: "underline" }}
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </aside>
+        )}
+
+        {/* MDX Body */}
+        <article className="doc-card blog-prose" style={{ lineHeight: 1.75, fontSize: "16px" }}>
+          <MDXRemote source={post.content} />
+        </article>
+
+        {/* CTA */}
+        <section
+          style={{
+            marginTop: "32px",
+            background: "linear-gradient(135deg, #FFFFFF 0%, var(--pastel-sky) 100%)",
+            border: "1px solid var(--border)",
+            borderRadius: "var(--radius-lg)",
+            padding: "28px",
+            boxShadow: "var(--shadow-sm)",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "16px",
+          }}
+        >
+          <div>
+            <strong style={{ display: "block", fontSize: "19px", fontWeight: 700, marginBottom: "4px" }}>
+              Manage your Android files faster with My File
+            </strong>
+            <span style={{ fontSize: "14.5px", color: "var(--muted)" }}>
+              Clean storage analysis, built-in viewers, cloud drives, and local network access.
+            </span>
+          </div>
+          <a
+            href={GITHUB_LATEST_RELEASE_FALLBACK}
+            className="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download Free APK
+          </a>
         </section>
-      )}
-    </main>
+
+        {/* Related Posts */}
+        {related.length > 0 && (
+          <section style={{ marginTop: "48px" }}>
+            <h2 style={{ fontSize: "24px", fontWeight: 700, letterSpacing: "-0.02em", marginBottom: "18px" }}>
+              Related guides
+            </h2>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+                gap: "16px",
+              }}
+            >
+              {related.map((r) => (
+                <Link key={r.slug} href={`/blog/${r.slug}`} className="blog-card" style={{ padding: "20px" }}>
+                  <div>
+                    <span style={{ fontSize: "11.5px", fontWeight: 600, color: "var(--accent)" }}>
+                      {r.category}
+                    </span>
+                    <h3 style={{ fontSize: "16px", fontWeight: 700, marginTop: "6px", marginBottom: "6px" }}>
+                      {r.title}
+                    </h3>
+                  </div>
+                  <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--accent)" }}>
+                    Read &rarr;
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+      <SiteFooter />
+    </>
   );
 }

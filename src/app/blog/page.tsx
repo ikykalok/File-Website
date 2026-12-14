@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPostsMeta } from "@/lib/blog";
 import { BlogIndexClient } from "@/components/BlogIndexClient";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { DEVELOPER, SITE_LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -85,50 +87,52 @@ export default function BlogIndexPage() {
   };
 
   return (
-    <main className="section" style={{ paddingBlock: "48px 96px" }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
-      />
+    <>
+      <SiteHeader />
+      <main className="section" style={{ paddingBlock: "40px 88px" }}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
+        />
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "12px",
-          marginBottom: "36px",
-        }}
-      >
-        <Link href="/" className="pill-btn pill-btn-outline pill-btn-sm">
-          &larr; Back to My File
-        </Link>
-        <span className="editorial-pill-tag" style={{ marginBottom: 0 }}>
-          {posts.length} Guides Published
-        </span>
-      </div>
-
-      <header style={{ marginBottom: "40px", maxWidth: "760px" }}>
-        <div className="editorial-eyebrow">Editorial Guides</div>
-        <h1
+        <div
           style={{
-            fontSize: "clamp(36px, 5vw, 54px)",
-            fontWeight: 300,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.08,
-            margin: "0 0 14px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "12px",
+            marginBottom: "28px",
           }}
         >
-          My File <em style={{ fontStyle: "normal", color: "var(--sage)", fontWeight: 500 }}>Blog</em>
-        </h1>
-        <p style={{ fontSize: "17px", color: "var(--muted)", lineHeight: 1.65, margin: 0 }}>
-          Clear, tested guides on Android storage cleanup, offline file management, Wi-Fi PC
-          transfers, and getting the most out of My File.
-        </p>
-      </header>
+          <Link href="/" className="btn btn-secondary btn-sm">
+            &larr; Back to My File
+          </Link>
+          <span className="section-label" style={{ marginBottom: 0 }}>
+            {posts.length} Guides Published
+          </span>
+        </div>
 
-      <BlogIndexClient posts={posts} categories={categories} />
-    </main>
+        <header style={{ marginBottom: "32px", maxWidth: "720px" }}>
+          <h1
+            style={{
+              fontSize: "clamp(34px, 4.5vw, 52px)",
+              letterSpacing: "-0.035em",
+              fontWeight: 800,
+              marginBottom: "12px",
+            }}
+          >
+            My File <span style={{ color: "var(--accent)" }}>Blog</span>
+          </h1>
+          <p style={{ fontSize: "17px", color: "var(--muted)", lineHeight: 1.65, margin: 0 }}>
+            Clear, tested guides on Android storage cleanup, offline file management, Wi-Fi PC
+            transfers, and getting the most out of My File.
+          </p>
+        </header>
+
+        <BlogIndexClient posts={posts} categories={categories} />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
