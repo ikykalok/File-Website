@@ -226,7 +226,6 @@ export default async function BlogPostPage({
           marginTop: "36px",
           background: "var(--color-banner)",
           border: "2px solid var(--color-secondary)",
-          boxShadow: "4px 4px 0px var(--color-secondary)",
           padding: "28px",
           display: "flex",
           justifyContent: "space-between",

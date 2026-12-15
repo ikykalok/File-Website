@@ -262,15 +262,6 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
 
   return (
     <>
-      <div className="announcement-banner">
-        <div className="announcement-banner-inner">
-          <span>OFFLINE-FIRST ANDROID FILE MANAGER · ZERO ADS · OPEN SOURCE</span>
-          <a href={stats.apkDownloadUrl} target="_blank" rel="noopener noreferrer">
-            Get {versionLabel} APK &rarr;
-          </a>
-        </div>
-      </div>
-
       <header className="nav-shell">
         <nav aria-label="Primary navigation">
           <Logo />

@@ -10,7 +10,7 @@
   --color-background: #f1eadc;
   --color-text: #1b150d;
   --color-error: #d8202a;
-  --color-banner: #f4aa00;
+  --color-banner: #FAF6EE;
   --ink: #1b150d;
   --muted: rgba(27, 21, 13, 0.78);
   --rule: #1b150d;
@@ -97,20 +97,19 @@ h1, h2, h3, .headline-display, .headline-lg, .headline-md, .headline-sm {
   text-transform: uppercase;
   border-radius: 0px;
   border: 2px solid var(--color-secondary);
-  box-shadow: 4px 4px 0px var(--color-secondary);
+  box-shadow: none;
   cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
 }
 .button:hover,
 .button-primary:hover {
   background: #b81922;
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px var(--color-secondary);
+  box-shadow: none;
 }
 .button:active,
 .button-primary:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0px 0px 0px var(--color-secondary);
+  opacity: 0.9;
+  box-shadow: none;
 }
 
 .button-secondary {
@@ -130,19 +129,18 @@ h1, h2, h3, .headline-display, .headline-lg, .headline-md, .headline-sm {
   text-transform: uppercase;
   border-radius: 0px;
   border: 2px solid var(--color-secondary);
-  box-shadow: 4px 4px 0px var(--color-secondary);
+  box-shadow: none;
   cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
 }
 .button-secondary:hover {
   background: var(--color-secondary);
   color: var(--color-neutral);
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px var(--color-secondary);
+  box-shadow: none;
 }
 .button-secondary:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0px 0px 0px var(--color-secondary);
+  opacity: 0.9;
+  box-shadow: none;
 }
 
 .button-banner {
@@ -150,7 +148,7 @@ h1, h2, h3, .headline-display, .headline-lg, .headline-md, .headline-sm {
   color: var(--color-secondary);
 }
 .button-banner:hover {
-  background: #dc9900;
+  background: #EFE9DC;
   color: var(--color-secondary);
 }
 
@@ -206,32 +204,6 @@ h1, h2, h3, .headline-display, .headline-lg, .headline-md, .headline-sm {
 .chip-ink {
   background: var(--color-secondary);
   color: var(--color-neutral);
-}
-
-/* Announcement Banner */
-.announcement-banner {
-  background: var(--color-banner);
-  color: var(--color-secondary);
-  border-bottom: 2px solid var(--color-secondary);
-  padding: 8px 20px;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 20px;
-  text-align: center;
-}
-.announcement-banner-inner {
-  max-width: 1220px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.announcement-banner a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* Header & Navigation */
@@ -295,7 +267,7 @@ nav {
   border: 2px solid var(--color-secondary);
   background: var(--color-neutral);
   border-radius: 0px;
-  box-shadow: 3px 3px 0px var(--color-secondary);
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -350,7 +322,7 @@ nav {
   border: 2px solid var(--color-secondary);
   border-radius: 0px;
   padding: 20px 18px 22px;
-  box-shadow: 6px 6px 0px var(--color-secondary);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -510,7 +482,7 @@ nav {
   border: 2px solid var(--color-secondary);
   border-radius: 0px;
   padding: 22px;
-  box-shadow: 4px 4px 0px var(--color-secondary);
+  box-shadow: none;
   display: grid;
   gap: 16px;
 }
@@ -600,7 +572,7 @@ nav {
   border: 2px solid var(--color-secondary);
   border-radius: 0px;
   padding: 22px;
-  box-shadow: 4px 4px 0px var(--color-secondary);
+  box-shadow: none;
 }
 .code-top {
   display: flex;
@@ -761,7 +733,7 @@ blockquote em { font-style: normal; color: var(--color-primary); }
   background: var(--color-banner);
   border: 2px solid var(--color-secondary);
   border-radius: 0px;
-  box-shadow: 6px 6px 0px var(--color-secondary);
+  box-shadow: none;
 }
 .download-logo {
   width: 64px;
@@ -1015,7 +987,7 @@ footer {
     padding: 16px;
     background: var(--color-surface);
     border: 2px solid var(--color-secondary);
-    box-shadow: 4px 4px 0px var(--color-secondary);
+    box-shadow: none;
     margin-left: 0;
     z-index: 40;
   }
