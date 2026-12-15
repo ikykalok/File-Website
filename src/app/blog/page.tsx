@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPostsMeta } from "@/lib/blog";
 import { BlogIndexClient } from "@/components/BlogIndexClient";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 import { DEVELOPER, SITE_LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -87,52 +85,47 @@ export default function BlogIndexPage() {
   };
 
   return (
-    <>
-      <SiteHeader />
-      <main className="section" style={{ paddingBlock: "40px 88px" }}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
-        />
+    <main className="section" style={{ paddingBlock: "48px 96px" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
+      />
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "12px",
-            marginBottom: "28px",
-          }}
-        >
-          <Link href="/" className="btn btn-secondary btn-sm">
-            &larr; Back to My File
-          </Link>
-          <span className="section-label" style={{ marginBottom: 0 }}>
-            {posts.length} Guides Published
-          </span>
-        </div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "12px",
+          marginBottom: "32px",
+        }}
+      >
+        <Link href="/" className="button-secondary button-small">
+          &larr; Back to My File
+        </Link>
+        <span className="chip" style={{ marginBottom: 0 }}>
+          {posts.length} Guides Published
+        </span>
+      </div>
 
-        <header style={{ marginBottom: "32px", maxWidth: "720px" }}>
-          <h1
-            style={{
-              fontSize: "clamp(34px, 4.5vw, 52px)",
-              letterSpacing: "-0.035em",
-              fontWeight: 800,
-              marginBottom: "12px",
-            }}
-          >
-            My File <span style={{ color: "var(--accent)" }}>Blog</span>
-          </h1>
-          <p style={{ fontSize: "17px", color: "var(--muted)", lineHeight: 1.65, margin: 0 }}>
-            Clear, tested guides on Android storage cleanup, offline file management, Wi-Fi PC
-            transfers, and getting the most out of My File.
-          </p>
-        </header>
+      <header
+        style={{
+          marginBottom: "36px",
+          paddingBottom: "28px",
+          borderBottom: "2px solid var(--color-secondary)",
+        }}
+      >
+        <h1 className="headline-display" style={{ marginBottom: "14px" }}>
+          My File <span style={{ color: "var(--color-primary)" }}>Blog</span>
+        </h1>
+        <p style={{ fontSize: "18px", color: "var(--muted)", lineHeight: 1.6, margin: 0, maxWidth: "740px" }}>
+          Clear, tested guides on Android storage cleanup, offline file management, Wi-Fi PC
+          transfers, and getting the most out of My File.
+        </p>
+      </header>
 
-        <BlogIndexClient posts={posts} categories={categories} />
-      </main>
-      <SiteFooter />
-    </>
+      <BlogIndexClient posts={posts} categories={categories} />
+    </main>
   );
 }

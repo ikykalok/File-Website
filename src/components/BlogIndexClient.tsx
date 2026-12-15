@@ -38,9 +38,8 @@ export function BlogIndexClient({
     <div>
       {/* Search & Category Filters */}
       <div
-        className="neo-card"
+        className="editorial-card"
         style={{
-          padding: "22px",
           marginBottom: "28px",
           display: "flex",
           flexDirection: "column",
@@ -56,7 +55,7 @@ export function BlogIndexClient({
           }}
           placeholder="Search guides, Android errors, storage tips, or topics..."
           aria-label="Search blog posts"
-          className="neo-search-input"
+          className="editorial-input"
         />
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
           {["All", ...categories].map((cat) => {
@@ -69,30 +68,22 @@ export function BlogIndexClient({
                   setActiveCategory(cat);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className={`neo-chip ${active ? "active" : ""}`}
+                className={`editorial-chip-btn ${active ? "active" : ""}`}
               >
                 {cat}
               </button>
             );
           })}
         </div>
-        <div style={{ fontSize: "13px", color: "var(--muted)", fontWeight: 600 }}>
-          Showing {visiblePosts.length} of {filtered.length} articles
+        <div className="code-sm" style={{ color: "var(--muted)" }}>
+          SHOWING {visiblePosts.length} OF {filtered.length} ARTICLES
         </div>
       </div>
 
       {/* Post Grid */}
       {visiblePosts.length === 0 ? (
-        <div
-          style={{
-            background: "var(--offwhite)",
-            border: "1.5px solid var(--ink)",
-            borderRadius: "22px",
-            padding: "48px 24px",
-            textAlign: "center",
-          }}
-        >
-          <h2 style={{ fontSize: "22px", fontWeight: 800, marginBottom: "8px" }}>
+        <div className="editorial-card" style={{ padding: "48px 24px", textAlign: "center" }}>
+          <h2 className="headline-sm" style={{ marginBottom: "8px" }}>
             No matching guides found
           </h2>
           <p style={{ color: "var(--muted)", margin: 0 }}>
@@ -104,88 +95,63 @@ export function BlogIndexClient({
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-            gap: "20px",
+            gap: "22px",
           }}
         >
-          {visiblePosts.map((post, idx) => {
-            const bg =
-              idx % 3 === 0
-                ? "#FFFFFF"
-                : idx % 3 === 1
-                ? "#EAE3FF"
-                : "#FFF6D6";
-            return (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="neo-card neo-card-interactive"
-                style={{
-                  background: bg,
-                  padding: "24px",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: "14px",
-                  textDecoration: "none",
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: "8px",
-                      marginBottom: "10px",
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 800,
-                        padding: "3px 10px",
-                        borderRadius: "999px",
-                        border: "1px solid #EAE6DD",
-                        background: "#FFFFFF",
-                      }}
-                    >
-                      {post.category}
-                    </span>
-                    <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--muted)" }}>
-                      {post.readingTime}
-                    </span>
-                  </div>
-                  <h2
-                    style={{
-                      fontSize: "19px",
-                      fontWeight: 800,
-                      lineHeight: 1.25,
-                      marginBottom: "8px",
-                    }}
-                  >
-                    {post.title}
-                  </h2>
-                  <p style={{ fontSize: "14px", color: "var(--muted)", margin: 0, lineHeight: 1.55 }}>
-                    {post.description}
-                  </p>
-                </div>
+          {visiblePosts.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className="editorial-card editorial-card-link"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: "16px",
+                textDecoration: "none",
+              }}
+            >
+              <div>
                 <div
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    fontSize: "12px",
-                    fontWeight: 700,
-                    paddingTop: "10px",
-                    borderTop: "1.5px solid rgba(23, 21, 18, 0.12)",
+                    gap: "8px",
+                    marginBottom: "12px",
                   }}
                 >
-                  <span>{post.date}</span>
-                  <span>Read guide &rarr;</span>
+                  <span className="chip" style={{ marginBottom: 0 }}>
+                    {post.category}
+                  </span>
+                  <span className="code-sm" style={{ color: "var(--muted)" }}>
+                    {post.readingTime}
+                  </span>
                 </div>
-              </Link>
-            );
-          })}
+                <h2 className="headline-sm" style={{ marginBottom: "8px" }}>
+                  {post.title}
+                </h2>
+                <p style={{ fontSize: "15px", color: "var(--muted)", margin: 0, lineHeight: 1.6 }}>
+                  {post.description}
+                </p>
+              </div>
+              <div
+                className="code-sm"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  paddingTop: "12px",
+                  borderTop: "1px solid var(--color-secondary)",
+                }}
+              >
+                <span>{post.date}</span>
+                <span style={{ color: "var(--color-primary)", fontWeight: 700 }}>
+                  READ GUIDE &rarr;
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       )}
 
@@ -194,7 +160,7 @@ export function BlogIndexClient({
         <div style={{ textAlign: "center", marginTop: "36px" }}>
           <button
             type="button"
-            className="button"
+            className="button-primary"
             onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
           >
             Load more articles ({filtered.length - visibleCount} remaining)

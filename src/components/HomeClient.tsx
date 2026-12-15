@@ -22,9 +22,8 @@ const InteractiveAppPreview = dynamic(
         className="phone-wrap"
         style={{
           height: "600px",
-          background: "#FFF8EE",
-          border: "1.5px solid #171512",
-          borderRadius: "34px",
+          background: "#f1eadc",
+          border: "2px solid #1b150d",
           display: "grid",
           placeItems: "center",
           fontWeight: 700,
@@ -46,21 +45,15 @@ type IconName =
   | "file"
   | "folder"
   | "github"
-  | "grid"
-  | "image"
-  | "lock"
   | "menu"
-  | "music"
   | "network"
   | "play"
-  | "search"
   | "shield"
   | "sparkles"
   | "storage"
   | "trash"
   | "video"
-  | "x"
-  | "zap";
+  | "x";
 
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -100,27 +93,6 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
     github: (
       <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.3 4 5 5 0 0 0 19.1.5S18 0 15 1.9a13.4 13.4 0 0 0-7 0C5 0 3.9.5 3.9.5A5 5 0 0 0 3.7 4a5.4 5.4 0 0 0-1.5 3.7c0 5.3 3.5 6.5 6.8 6.9A4.8 4.8 0 0 0 8 18v4" />
     ),
-    grid: (
-      <>
-        <rect x="3" y="3" width="7" height="7" rx="2" />
-        <rect x="14" y="3" width="7" height="7" rx="2" />
-        <rect x="3" y="14" width="7" height="7" rx="2" />
-        <rect x="14" y="14" width="7" height="7" rx="2" />
-      </>
-    ),
-    image: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="3" />
-        <circle cx="9" cy="9" r="2" />
-        <path d="m21 15-5-5L5 21" />
-      </>
-    ),
-    lock: (
-      <>
-        <rect x="4" y="10" width="16" height="11" rx="3" />
-        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-      </>
-    ),
     menu: (
       <>
         <path d="M4 7h16" />
@@ -128,28 +100,15 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
         <path d="M4 17h16" />
       </>
     ),
-    music: (
-      <>
-        <path d="M9 18V5l11-2v13" />
-        <circle cx="6" cy="18" r="3" />
-        <circle cx="17" cy="16" r="3" />
-      </>
-    ),
     network: (
       <>
-        <rect x="3" y="3" width="7" height="7" rx="2" />
-        <rect x="14" y="14" width="7" height="7" rx="2" />
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
         <path d="m10 10 4 4" />
         <path d="M17.5 6.5h.01" />
       </>
     ),
     play: <path d="m8 5 11 7-11 7Z" />,
-    search: (
-      <>
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-4-4" />
-      </>
-    ),
     shield: (
       <>
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
@@ -181,7 +140,7 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
     ),
     video: (
       <>
-        <rect x="3" y="5" width="14" height="14" rx="3" />
+        <rect x="3" y="5" width="14" height="14" />
         <path d="m17 10 4-2v8l-4-2" />
       </>
     ),
@@ -191,7 +150,6 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
         <path d="m18 6-12 12" />
       </>
     ),
-    zap: <path d="M13 2 4 14h7l-1 8 9-12h-7Z" />,
   };
   return (
     <svg
@@ -200,7 +158,7 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -212,46 +170,40 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 
 const features = [
   {
+    index: "01",
     icon: "folder" as IconName,
     title: "Internal storage & SD cards in one view",
     text: "Browse, copy, move, batch-rename, and sort local folders, SD cards, and hidden files without switching apps.",
-    tone: "pastel-lavender",
-    bentoClass: "bento-m-2 bento-d-2",
   },
   {
+    index: "02",
     icon: "cloud" as IconName,
     title: "7 cloud drives connected",
     text: "Link Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex directly from your phone.",
-    tone: "pastel-pink",
-    bentoClass: "bento-m-1 bento-d-1",
   },
   {
+    index: "03",
     icon: "storage" as IconName,
     title: "Visual storage analysis",
     text: "Spot oversized videos, duplicate media, and old APK installers in Downloads before your storage fills up.",
-    tone: "pastel-sky",
-    bentoClass: "bento-m-1 bento-d-1",
   },
   {
+    index: "04",
     icon: "network" as IconName,
     title: "Wireless PC & NAS transfers",
     text: "Move photos and folders over local Wi-Fi using SMB, FTP, SFTP, and WebDAV without a USB cable.",
-    tone: "pastel-peach",
-    bentoClass: "bento-m-1 bento-d-2",
   },
   {
+    index: "05",
     icon: "file" as IconName,
     title: "6 built-in offline viewers",
     text: "Open images, PDFs, audio, video, text or code files, ZIP/JAR archives, and APK or Split APK packages inside My File.",
-    tone: "pastel-butter",
-    bentoClass: "bento-m-1 bento-d-2",
   },
   {
+    index: "06",
     icon: "shield" as IconName,
     title: "Private by design",
     text: "Your file activity stays on your Android device. Use every local feature offline with no account or tracking.",
-    tone: "pastel-mint",
-    bentoClass: "bento-m-2 bento-d-1",
   },
 ];
 
@@ -267,14 +219,13 @@ function Logo() {
           width: "40px",
           height: "40px",
           objectFit: "contain",
-          borderRadius: "12px",
-          border: "2px solid #111111",
-          boxShadow: "2px 2px 0px #111111",
+          border: "2px solid #1b150d",
+          background: "#ffffff",
           flexShrink: 0,
         }}
       />
       <span>
-        my<span>file</span>
+        MY<span>FILE</span>
       </span>
     </a>
   );
@@ -311,8 +262,15 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
 
   return (
     <>
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
+      <div className="announcement-banner">
+        <div className="announcement-banner-inner">
+          <span>OFFLINE-FIRST ANDROID FILE MANAGER · ZERO ADS · OPEN SOURCE</span>
+          <a href={stats.apkDownloadUrl} target="_blank" rel="noopener noreferrer">
+            Get {versionLabel} APK &rarr;
+          </a>
+        </div>
+      </div>
+
       <header className="nav-shell">
         <nav aria-label="Primary navigation">
           <Logo />
@@ -321,7 +279,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
               Features
             </a>
             <a href="#experience" onClick={() => setMenuOpen(false)}>
-              Experience
+              Storage
             </a>
             <a href="#faq" onClick={() => setMenuOpen(false)}>
               FAQ
@@ -330,21 +288,21 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
               Blog
             </Link>
             <a href="#open-source" onClick={() => setMenuOpen(false)}>
-              Open source
+              Open Source
             </a>
           </div>
           <div className="nav-actions">
             <a
-              className="github-link"
+              className="button-secondary button-small"
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Icon name="github" size={18} />
+              <Icon name="github" size={16} />
               <span>GitHub</span>
             </a>
             <a
-              className="button button-small"
+              className="button-primary button-small"
               href={stats.apkDownloadUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -365,134 +323,122 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
       </header>
 
       <main id="top">
-        <section className="hero section">
-          <div className="hero-geo-accents" aria-hidden="true">
-            <svg width="100%" height="100%" viewBox="0 0 1180 680" fill="none" preserveAspectRatio="none">
-              <rect x="28" y="34" width="64" height="64" rx="14" fill="#FFE156" stroke="#111111" strokeWidth="2" opacity="0.55" />
-              <circle cx="520" cy="72" r="14" fill="#FFD6E0" stroke="#111111" strokeWidth="2" opacity="0.7" />
-              <polygon points="1095,62 1140,136 1050,136" fill="#CBEFF2" stroke="#111111" strokeWidth="2" opacity="0.7" />
-              <path d="M56 590h24M68 578v24" stroke="#111111" strokeWidth="2.5" strokeLinecap="round" opacity="0.35" />
-              <circle cx="1115" cy="596" r="18" fill="#E4D9FF" stroke="#111111" strokeWidth="2" opacity="0.65" />
-            </svg>
-          </div>
-          <div className="hero-copy">
-            <div className="eyebrow">
-              <Icon name="sparkles" size={15} /> Free, offline-first Android file manager
-            </div>
-            <h1>
-              Everything you need.
-              <br />
-              <span>Nothing in your way.</span>
-            </h1>
-            <p>
-              My File is a free, offline-first Android file manager that brings internal storage,
-              SD cards, 7 cloud drives, and SMB or FTP servers into one fast workspace.
-            </p>
-            <div className="hero-buttons">
-              <a
-                className="button"
-                href={stats.apkDownloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="download" size={18} /> Download Free APK
-              </a>
-              <a className="text-button" href="#experience">
-                <span>
-                  <Icon name="play" size={16} />
-                </span>{" "}
-                See how it works
-              </a>
-            </div>
-            <div className="hero-note">
-              <span className="avatars" aria-hidden="true">
-                <i>M</i>
-                <i>Y</i>
-                <i>F</i>
-              </span>
-              <span>
-                <strong>{versionLabel}</strong>
-                {dateLabel ? ` · Released ${dateLabel}` : " · Android 5.0+ · Signed GitHub APK"}
-              </span>
-            </div>
-          </div>
-          <div className="hero-visual">
-            <div className="preview-showcase-frame">
-              <div style={{ textAlign: "center" }}>
-                <span className="section-label" style={{ marginBottom: "6px" }}>
-                  Try My File
-                </span>
-                <p style={{ fontSize: "12.5px", color: "var(--muted)", margin: 0, fontWeight: 600 }}>
-                  Explore 23 interactive My File screens right here. No installation required.
-                </p>
+        <div className="hero-wrap">
+          <section className="hero section">
+            <div className="hero-copy">
+              <div className="chip">
+                <Icon name="sparkles" size={14} /> Free, offline-first Android file manager
               </div>
-              <InteractiveAppPreview />
+              <h1 className="headline-display">
+                Everything you need.
+                <br />
+                <span>Nothing in your way.</span>
+              </h1>
+              <p>
+                My File is a free, offline-first Android file manager that brings internal storage,
+                SD cards, 7 cloud drives, and SMB or FTP servers into one fast workspace.
+              </p>
+              <div className="hero-buttons">
+                <a
+                  className="button-primary"
+                  href={stats.apkDownloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="download" size={18} /> Download Free APK
+                </a>
+                <a className="button-secondary" href="#experience">
+                  <Icon name="play" size={16} /> See how it works
+                </a>
+              </div>
+              <div className="hero-spec-row">
+                <span className="hero-spec-box">ANDROID 5.0+</span>
+                <span className="hero-spec-box">{versionLabel.toUpperCase()}</span>
+                <span className="hero-spec-box">
+                  {dateLabel ? `RELEASED ${dateLabel}` : "DIRECT GITHUB APK"}
+                </span>
+              </div>
             </div>
-          </div>
-        </section>
 
-        <section className="trust-strip" aria-label="Release and project metrics">
-          <div>
-            <strong>{stats.stars !== null ? stats.stars.toLocaleString() : "—"}</strong>
-            <span>GitHub stars</span>
-          </div>
-          <i />
-          <div>
-            <strong>
-              {stats.totalApkDownloads !== null ? stats.totalApkDownloads.toLocaleString() : "—"}
-            </strong>
-            <span>APK downloads</span>
-          </div>
-          <i />
-          <div>
-            <strong>{versionLabel}</strong>
-            <span>Latest version</span>
-          </div>
-          <i />
-          <div>
-            <strong>
-              {stats.publishedReleasesCount !== null ? stats.publishedReleasesCount : "—"}
-            </strong>
-            <span>Published releases</span>
-          </div>
-        </section>
+            <div className="hero-visual">
+              <div className="preview-showcase-frame">
+                <div style={{ textAlign: "center" }}>
+                  <span className="chip chip-ink" style={{ marginBottom: "8px" }}>
+                    23 Interactive Screens
+                  </span>
+                  <p style={{ fontSize: "13px", color: "var(--muted)", margin: 0, fontWeight: 700 }}>
+                    Try My File right here. No installation required.
+                  </p>
+                </div>
+                <InteractiveAppPreview />
+              </div>
+            </div>
+          </section>
+        </div>
 
-        <section className="section intro" id="features">
-          <div className="section-label">Built around you</div>
-          <div className="section-heading">
-            <h2>
-              File management,
-              <br />
-              finally built for <em>speed.</em>
-            </h2>
-            <p>
-              My File combines local storage, 7 cloud drives, and 4 network protocols in one free
-              Android app for Android 5.0 and above, with zero accounts required.
-            </p>
-          </div>
-          <div className="feature-grid">
-            {features.map((feature) => (
-              <article
-                className={`feature-card ${feature.tone} ${feature.bentoClass}`}
-                key={feature.title}
-              >
-                <div className="feature-icon">
-                  <Icon name={feature.icon} size={24} />
-                </div>
-                <div>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <div className="trust-strip-wrap">
+          <section className="trust-strip" aria-label="Release and project metrics">
+            <div>
+              <strong>{stats.stars !== null ? stats.stars.toLocaleString() : "—"}</strong>
+              <span>GitHub stars</span>
+            </div>
+            <div>
+              <strong>
+                {stats.totalApkDownloads !== null ? stats.totalApkDownloads.toLocaleString() : "—"}
+              </strong>
+              <span>APK downloads</span>
+            </div>
+            <div>
+              <strong>{versionLabel}</strong>
+              <span>Latest version</span>
+            </div>
+            <div>
+              <strong>
+                {stats.publishedReleasesCount !== null ? stats.publishedReleasesCount : "—"}
+              </strong>
+              <span>Published releases</span>
+            </div>
+          </section>
+        </div>
+
+        <div className="intro-wrap">
+          <section className="section intro" id="features">
+            <div className="chip">Built around you</div>
+            <div className="section-heading">
+              <h2 className="headline-lg">
+                File management,
+                <br />
+                finally built for <em>speed.</em>
+              </h2>
+              <p>
+                My File combines local storage, 7 cloud drives, and 4 network protocols in one free
+                Android app for Android 5.0 and above, with zero accounts required.
+              </p>
+            </div>
+            <div className="feature-grid">
+              {features.map((feature) => (
+                <article className="feature-card" key={feature.title}>
+                  <div className="feature-card-top">
+                    <span className="feature-index">{feature.index}</span>
+                    <span className="feature-icon">
+                      <Icon name={feature.icon} size={22} />
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="headline-sm">{feature.title}</h3>
+                    <p>{feature.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
 
         <section className="experience-wrap" id="experience">
           <div className="section experience">
             <div className="experience-copy">
-              <div className="section-label light">Effortless by default</div>
-              <h2>
+              <div className="chip chip-banner">Effortless by default</div>
+              <h2 className="headline-lg">
                 From cluttered folders to
                 <br />
                 <span>clean storage.</span>
@@ -522,7 +468,12 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
                   Instant search across internal storage, SD cards, and connected drives
                 </li>
               </ul>
-              <a href={stats.apkDownloadUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                className="button-primary"
+                href={stats.apkDownloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Download latest APK <Icon name="arrow" size={17} />
               </a>
             </div>
@@ -538,13 +489,13 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
               </div>
               <div className="space-orbit">
                 <div>
-                  <strong>8.6</strong>
-                  <small>GB ready to clear</small>
+                  <strong>8.6 GB</strong>
+                  <small>Ready to clear</small>
                 </div>
               </div>
               <div className="clean-list">
                 <div>
-                  <span className="clean-icon purple">
+                  <span className="clean-icon">
                     <Icon name="file" size={18} />
                   </span>
                   <p>
@@ -554,7 +505,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
                   <b>2.8 GB</b>
                 </div>
                 <div>
-                  <span className="clean-icon coral">
+                  <span className="clean-icon">
                     <Icon name="video" size={18} />
                   </span>
                   <p>
@@ -564,7 +515,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
                   <b>4.1 GB</b>
                 </div>
                 <div>
-                  <span className="clean-icon blue">
+                  <span className="clean-icon">
                     <Icon name="trash" size={18} />
                   </span>
                   <p>
@@ -574,162 +525,170 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
                   <b>1.7 GB</b>
                 </div>
               </div>
-              <button type="button" onClick={() => setOpenFaq(5)}>
-                Clean safely <Icon name="sparkles" size={16} />
+              <button
+                type="button"
+                className="button-secondary"
+                onClick={() => setOpenFaq(5)}
+              >
+                Clean safely with Recycle Bin <Icon name="sparkles" size={16} />
               </button>
             </div>
           </div>
         </section>
 
-        <section className="section open-source" id="open-source">
-          <div className="source-card">
-            <div className="source-copy">
-              <span className="source-icon">
-                <Icon name="code" size={25} />
-              </span>
-              <div className="section-label">Built in the open</div>
-              <h2>
-                Your files are personal.
-                <br />
-                Our code is open.
-              </h2>
-              <p>
-                My File is open-source Android software built by independent developer Alok. Inspect
-                every permission, verify our offline-first storage handling, and download signed
-                APK releases directly from GitHub.
-              </p>
-              <div className="source-actions">
-                <a
-                  className="button"
-                  href={GITHUB_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Icon name="github" size={18} /> View on GitHub
-                </a>
-                <Link href="/privacy">
-                  Read our privacy promise <Icon name="arrow" size={16} />
-                </Link>
-              </div>
-            </div>
-            <div className="code-window">
-              <div className="code-top">
-                <i />
-                <i />
-                <i />
-                <span>privacy.ts</span>
-              </div>
-              <pre>
-                <span className="purple-code">const</span> myFile = {"{"}
-                <br />
-                {"  "}accountRequired: <b>false</b>,
-                <br />
-                {"  "}offlineFirst: <b>true</b>,
-                <br />
-                {"  "}dataSelling: <b>false</b>,
-                <br />
-                {"  "}yourFiles: <strong>&quot;always yours&quot;</strong>
-                <br />
-                {"}"};
-              </pre>
-              <div className="verified">
-                <span>
-                  <Icon name="shield" size={20} />
-                </span>
-                <div>
-                  <strong>Privacy verified</strong>
-                  <small>Open-source on GitHub</small>
+        <div className="open-source-wrap">
+          <section className="section open-source" id="open-source">
+            <div className="source-card">
+              <div className="source-copy">
+                <div className="chip">Built in the open</div>
+                <h2 className="headline-lg">
+                  Your files are personal.
+                  <br />
+                  Our code is open.
+                </h2>
+                <p>
+                  My File is open-source Android software built by independent developer Alok.
+                  Inspect every permission, verify our offline-first storage handling, and download
+                  signed APK releases directly from GitHub.
+                </p>
+                <div className="source-actions">
+                  <a
+                    className="button-primary"
+                    href={GITHUB_REPO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="github" size={18} /> View on GitHub
+                  </a>
+                  <Link href="/privacy" className="button-tertiary">
+                    Read our privacy promise <Icon name="arrow" size={16} />
+                  </Link>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section quote-section" aria-label="User highlight">
-          <div className="quote-mark" aria-hidden="true">
-            “
-          </div>
-          <blockquote>
-            It’s rare to find an app this capable that also feels this <em>thoughtful.</em> My
-            files finally make sense.
-          </blockquote>
-          <div className="quote-person">
-            <span>AK</span>
-            <div>
-              <strong>Arjun K.</strong>
-              <small>Android power user</small>
-            </div>
-            <b aria-label="5 out of 5 stars">★★★★★</b>
-          </div>
-        </section>
-
-        <section className="section faq" id="faq">
-          <div className="faq-header">
-            <h2>Straight answers</h2>
-          </div>
-          <div className="faq-list">
-            {HOME_FAQS.map(({ question, answer }, index) => {
-              const isOpen = openFaq === index;
-              return (
-                <div className={`faq-item ${isOpen ? "open" : ""}`} key={question}>
-                  <button
-                    type="button"
-                    className="faq-question"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                  >
-                    <span>{question}</span>
-                    <span className="faq-icon" aria-hidden="true">
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
-                  <div className="faq-answer">
-                    <p>{answer}</p>
+              <div className="code-window">
+                <div className="code-top">
+                  <i />
+                  <i />
+                  <i />
+                  <span>privacy.ts</span>
+                </div>
+                <pre>
+                  const myFile = {"{"}
+                  <br />
+                  {"  "}accountRequired: false,
+                  <br />
+                  {"  "}offlineFirst: true,
+                  <br />
+                  {"  "}dataSelling: false,
+                  <br />
+                  {"  "}yourFiles: &quot;always yours&quot;
+                  <br />
+                  {"}"};
+                </pre>
+                <div className="verified">
+                  <span>
+                    <Icon name="shield" size={18} />
+                  </span>
+                  <div>
+                    <strong>Privacy verified</strong>
+                    <small>Open-source on GitHub</small>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </section>
+              </div>
+            </div>
+          </section>
+        </div>
 
-        <section className="section download" id="download">
-          <div className="download-card">
-            <div className="download-orb orb-left" />
-            <div className="download-orb orb-right" />
-            <span className="download-logo" style={{ overflow: "hidden", padding: 0 }}>
-              <img
-                src="/assets/my-file-logo.png?v=2"
-                alt="My File Android app icon"
-                width={60}
-                height={60}
-                loading="lazy"
-                decoding="async"
-                style={{ width: "100%", height: "100%", objectFit: "contain" }}
-              />
-            </span>
-            <div className="section-label light">Make space for better</div>
-            <h2>
-              Your files deserve
-              <br />a calmer home.
-            </h2>
-            <p>
-              Download the free My File APK for Android 5.0+ and manage local, cloud, and network
-              files in one place.
-            </p>
-            <a
-              className="button button-white"
-              href={stats.apkDownloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon name="download" size={18} /> Download Free APK
-            </a>
-            <small>
-              Android 5.0+ · {versionLabel}
-              {dateLabel ? ` · ${dateLabel}` : ""}
-            </small>
-          </div>
-        </section>
+        <div className="quote-wrap">
+          <section className="section quote-section" aria-label="User highlight">
+            <div className="quote-mark" aria-hidden="true">
+              “
+            </div>
+            <blockquote>
+              It’s rare to find an app this capable that also feels this <em>thoughtful.</em> My
+              files finally make sense.
+            </blockquote>
+            <div className="quote-person">
+              <span>AK</span>
+              <div>
+                <strong>Arjun K.</strong>
+                <small>Android power user</small>
+              </div>
+              <b aria-label="5 out of 5 stars">★★★★★</b>
+            </div>
+          </section>
+        </div>
+
+        <div className="faq-wrap">
+          <section className="section faq" id="faq">
+            <div className="faq-header">
+              <div className="chip">Questions</div>
+              <h2 className="headline-lg">Straight answers</h2>
+            </div>
+            <div className="faq-list">
+              {HOME_FAQS.map(({ question, answer }, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div className={`faq-item ${isOpen ? "open" : ""}`} key={question}>
+                    <button
+                      type="button"
+                      className="faq-question"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    >
+                      <span>{question}</span>
+                      <span className="faq-icon" aria-hidden="true">
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                    <div className="faq-answer">
+                      <p>{answer}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+
+        <div className="download-wrap">
+          <section className="section download" id="download">
+            <div className="download-card">
+              <span className="download-logo" style={{ overflow: "hidden", padding: 0 }}>
+                <img
+                  src="/assets/my-file-logo.png?v=2"
+                  alt="My File Android app icon"
+                  width={60}
+                  height={60}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                />
+              </span>
+              <div className="chip chip-ink">Make space for better</div>
+              <h2 className="headline-lg">
+                Your files deserve
+                <br />a calmer home.
+              </h2>
+              <p>
+                Download the free My File APK for Android 5.0+ and manage local, cloud, and network
+                files in one place.
+              </p>
+              <a
+                className="button-primary"
+                href={stats.apkDownloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="download" size={18} /> Download Free APK
+              </a>
+              <small>
+                ANDROID 5.0+ · {versionLabel.toUpperCase()}
+                {dateLabel ? ` · ${dateLabel}` : ""}
+              </small>
+            </div>
+          </section>
+        </div>
 
         <AboutSupportSection
           apkDownloadUrl={stats.apkDownloadUrl}
@@ -788,7 +747,7 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} My File. Made with care for Android.</span>
-          <span>Open source. Always yours.</span>
+          <span>OPEN SOURCE · ALWAYS YOURS</span>
         </div>
       </footer>
     </>

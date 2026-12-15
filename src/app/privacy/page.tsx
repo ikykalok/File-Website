@@ -29,22 +29,22 @@ export default function PrivacyPage() {
       <div style={{ marginBottom: "32px" }}>
         <Link
           href="/"
-          className="button button-small"
+          className="button-secondary button-small"
           style={{ display: "inline-flex", textDecoration: "none" }}
         >
           &larr; Back to My File
         </Link>
       </div>
 
-      <article className="neo-card" style={{ display: "flex", flexDirection: "column", gap: "20px", lineHeight: 1.7, padding: "36px 32px" }}>
-        <div className="section-label" style={{ marginBottom: "0" }}>
+      <article className="editorial-card blog-prose" style={{ display: "flex", flexDirection: "column", gap: "18px", lineHeight: 1.7, padding: "32px" }}>
+        <div className="chip" style={{ marginBottom: "0", alignSelf: "flex-start" }}>
           Legal Documentation
         </div>
-        <h1 style={{ fontSize: "clamp(34px, 4.5vw, 52px)", letterSpacing: "-2px", marginBottom: "4px" }}>
+        <h1 className="headline-lg" style={{ marginBottom: "4px" }}>
           Privacy Policy
         </h1>
-        <p style={{ color: "var(--muted)", fontSize: "14px", margin: 0 }}>
-          Last Updated: December 2, 2026
+        <p className="code-sm" style={{ color: "var(--muted)", margin: 0 }}>
+          LAST UPDATED: DECEMBER 2, 2026
         </p>
 
         <h2>1. Introduction and Application Description</h2>

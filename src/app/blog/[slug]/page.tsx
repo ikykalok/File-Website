@@ -159,33 +159,24 @@ export default async function BlogPostPage({
 
       {/* Article Header */}
       <header
-        className="neo-card"
+        className="editorial-card"
         style={{
-          padding: "32px",
-          marginBottom: "32px",
+          padding: "28px",
+          marginBottom: "28px",
         }}
       >
-        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "14px" }}>
-          <span
-            style={{
-              fontSize: "12px",
-              fontWeight: 800,
-              padding: "4px 12px",
-              borderRadius: "999px",
-              background: "#FFF6D6",
-              border: "1px solid #F3E4A8",
-            }}
-          >
+        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center", marginBottom: "14px" }}>
+          <span className="chip" style={{ marginBottom: 0 }}>
             {post.category}
           </span>
-          <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--muted)", padding: "4px 0" }}>
-            {post.readingTime} · Updated {post.updatedAt}
+          <span className="code-sm" style={{ color: "var(--muted)" }}>
+            {post.readingTime} · UPDATED {post.updatedAt}
           </span>
         </div>
-        <h1 style={{ fontSize: "clamp(28px, 4vw, 44px)", lineHeight: 1.12, letterSpacing: "-1.5px", marginBottom: "14px" }}>
+        <h1 className="headline-lg" style={{ marginBottom: "14px" }}>
           {post.title}
         </h1>
-        <p style={{ fontSize: "17px", color: "var(--muted)", lineHeight: 1.6, margin: 0 }}>
+        <p style={{ fontSize: "18px", color: "var(--muted)", lineHeight: 1.6, margin: 0 }}>
           {post.description}
         </p>
       </header>
@@ -193,12 +184,11 @@ export default async function BlogPostPage({
       {/* Table of Contents */}
       {post.headings.length > 0 && (
         <aside
-          className="neo-card"
+          className="editorial-card"
           style={{
-            background: "#EAE3FF",
-            borderColor: "#DDD2FE",
+            background: "var(--color-neutral)",
             padding: "22px 26px",
-            marginBottom: "32px",
+            marginBottom: "28px",
           }}
         >
           <strong style={{ display: "block", fontSize: "14px", fontWeight: 800, marginBottom: "10px" }}>
@@ -220,11 +210,11 @@ export default async function BlogPostPage({
 
       {/* MDX Body */}
       <article
-        className="blog-prose neo-card"
+        className="blog-prose editorial-card"
         style={{
-          padding: "32px",
-          lineHeight: 1.75,
-          fontSize: "16px",
+          padding: "28px",
+          lineHeight: 1.7,
+          fontSize: "15px",
         }}
       >
         <MDXRemote source={post.content} />
@@ -232,11 +222,11 @@ export default async function BlogPostPage({
 
       {/* CTA */}
       <section
-        className="neo-card"
         style={{
           marginTop: "36px",
-          background: "#FFF6D6",
-          borderColor: "#F3E4A8",
+          background: "var(--color-banner)",
+          border: "2px solid var(--color-secondary)",
+          boxShadow: "4px 4px 0px var(--color-secondary)",
           padding: "28px",
           display: "flex",
           justifyContent: "space-between",
@@ -246,19 +236,18 @@ export default async function BlogPostPage({
         }}
       >
         <div>
-          <strong style={{ display: "block", fontSize: "20px", fontWeight: 800, marginBottom: "4px" }}>
+          <strong className="headline-sm" style={{ display: "block", marginBottom: "4px" }}>
             Manage your Android files faster with My File
           </strong>
-          <span style={{ fontSize: "14px", color: "var(--ink)" }}>
+          <span style={{ fontSize: "15px", color: "var(--color-secondary)" }}>
             Clean storage analysis, built-in viewers, cloud drives, and local network access.
           </span>
         </div>
         <a
           href={GITHUB_LATEST_RELEASE_FALLBACK}
-          className="button"
+          className="button-primary"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ background: "#FFFFFF" }}
         >
           Download Free APK
         </a>
@@ -267,34 +256,35 @@ export default async function BlogPostPage({
       {/* Related Posts */}
       {related.length > 0 && (
         <section style={{ marginTop: "48px" }}>
-          <h2 style={{ fontSize: "26px", fontWeight: 800, marginBottom: "18px" }}>
+          <h2 className="headline-md" style={{ marginBottom: "18px" }}>
             Related guides
           </h2>
           <div
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-              gap: "16px",
+              gap: "18px",
             }}
           >
             {related.map((r) => (
               <Link
                 key={r.slug}
                 href={`/blog/${r.slug}`}
-                className="neo-card neo-card-interactive"
+                className="editorial-card editorial-card-link"
                 style={{
-                  borderRadius: "20px",
                   padding: "20px",
                   textDecoration: "none",
                 }}
               >
-                <span style={{ fontSize: "11px", fontWeight: 800, color: "var(--muted)" }}>
+                <span className="code-sm" style={{ color: "var(--muted)" }}>
                   {r.category}
                 </span>
-                <h3 style={{ fontSize: "16px", fontWeight: 800, marginTop: "6px", marginBottom: "6px" }}>
+                <h3 className="headline-sm" style={{ fontSize: "20px", lineHeight: "25px", marginTop: "6px", marginBottom: "8px" }}>
                   {r.title}
                 </h3>
-                <span style={{ fontSize: "12px", fontWeight: 700 }}>Read &rarr;</span>
+                <span className="code-sm" style={{ color: "var(--color-primary)", fontWeight: 700 }}>
+                  READ &rarr;
+                </span>
               </Link>
             ))}
           </div>
