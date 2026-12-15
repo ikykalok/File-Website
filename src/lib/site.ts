@@ -11,8 +11,6 @@ export const DEVELOPER = {
   alternateName: "ikykalok",
   githubUrl: "https://github.com/ikykalok",
   repoUrl: "https://github.com/ikykalok/File-App",
-  appRepoUrl: "https://github.com/ikykalok/File-App",
-  websiteRepoUrl: "https://github.com/ikykalok/File-Website",
   instagramUrl: "https://www.instagram.com/itsalok",
   buyMeACoffeeUrl: "https://buymeacoffee.com/ikyk",
 } as const;

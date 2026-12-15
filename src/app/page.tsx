@@ -30,8 +30,7 @@ export default function HomePage() {
         url: SITE_URL,
         sameAs: [
           DEVELOPER.githubUrl,
-          DEVELOPER.appRepoUrl,
-          DEVELOPER.websiteRepoUrl,
+          DEVELOPER.repoUrl,
           DEVELOPER.instagramUrl,
         ],
       },
@@ -45,7 +44,6 @@ export default function HomePage() {
         url: SITE_URL,
         downloadUrl: GITHUB_LATEST_RELEASE_FALLBACK,
         installUrl: GITHUB_LATEST_RELEASE_FALLBACK,
-        codeRepository: DEVELOPER.appRepoUrl,
         image: SITE_LOGO_URL,
         screenshot: `${SITE_URL}/assets/screenshots/18003.png`,
         author: { "@id": `${SITE_URL}/#person` },

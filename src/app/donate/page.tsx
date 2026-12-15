@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { OsWindow } from "@/components/OsWindow";
 
 export default function DonatePage() {
   useEffect(() => {
@@ -17,33 +18,9 @@ export default function DonatePage() {
       window.location.href = redirectUrl;
     }
 
-    function createRipple(event: MouseEvent) {
-      const button = event.currentTarget as HTMLElement;
-      if (!button) return;
-      const circle = document.createElement("span");
-      const diameter = Math.max(button.clientWidth, button.clientHeight);
-      const radius = diameter / 2;
-      circle.style.width = circle.style.height = diameter + "px";
-
-      const rect = button.getBoundingClientRect();
-      const x = event.clientX !== undefined ? event.clientX - rect.left : rect.width / 2;
-      const y = event.clientY !== undefined ? event.clientY - rect.top : rect.height / 2;
-
-      circle.style.left = x - radius + "px";
-      circle.style.top = y - radius + "px";
-      circle.classList.add("ripple-span");
-
-      const existingRipple = button.getElementsByClassName("ripple-span")[0];
-      if (existingRipple) {
-        existingRipple.remove();
-      }
-      button.appendChild(circle);
-    }
-
     if (skipBtn) {
-      skipBtn.addEventListener("click", function (e) {
-        createRipple(e);
-        setTimeout(redirectNow, 300);
+      skipBtn.addEventListener("click", () => {
+        setTimeout(redirectNow, 150);
       });
     }
 
@@ -68,23 +45,26 @@ export default function DonatePage() {
 
   return (
     <main className="donate-wrapper">
-      <h1 style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0,0,0,0)" }}>
-        Support My File Development
-      </h1>
-      <div className="card">
-        <p>Taking you to the support page...</p>
+      <h1 className="sr-only">Support My File Development</h1>
+      <OsWindow
+        title="SUPPORT_REDIRECT.EXE"
+        badge={<span className="chip chip-butter">COFFEE</span>}
+      >
+        <div style={{ display: "grid", gap: "16px", textAlign: "center", padding: "12px 6px" }}>
+          <p style={{ margin: 0, fontWeight: 600 }}>Taking you to the support page...</p>
 
-        <div className="progress-container">
-          <div className="progress-bar" id="progress-bar"></div>
-        </div>
-        <div className="redirect-text">
-          Redirecting in <span id="countdown">5</span>s...
-        </div>
+          <div className="progress-container">
+            <div className="progress-bar" id="progress-bar"></div>
+          </div>
+          <div className="redirect-text">
+            Redirecting in <span id="countdown">5</span>s...
+          </div>
 
-        <button id="skip-btn" type="button" className="button-primary">
-          Skip
-        </button>
-      </div>
+          <button id="skip-btn" type="button" className="btn btn-primary">
+            Skip &amp; Open Now
+          </button>
+        </div>
+      </OsWindow>
     </main>
   );
 }
