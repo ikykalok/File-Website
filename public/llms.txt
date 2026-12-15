@@ -18,7 +18,7 @@
 - **Private by Design**: No account required, offline-first local operations, and no data selling.
 
 ## Key Pages
-- [Home & Interactive 23-Screen Preview](https://myfile-app.vercel.app/)
+- [Home](https://myfile-app.vercel.app/)
 - [Blog & Android File Guides](https://myfile-app.vercel.app/blog)
 - [Privacy Policy](https://myfile-app.vercel.app/privacy)
 - [Terms & Conditions](https://myfile-app.vercel.app/terms)

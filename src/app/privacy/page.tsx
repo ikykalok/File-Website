@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OsMenuBar } from "@/components/OsMenuBar";
-import { OsWindow } from "@/components/OsWindow";
-import { OsTaskbar } from "@/components/OsTaskbar";
-import {
-  GITHUB_LATEST_RELEASE_FALLBACK,
-  GITHUB_RELEASES_URL,
-  GITHUB_REPO_URL,
-} from "@/lib/github";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { GITHUB_REPO_URL } from "@/lib/github";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — My File Offline Android File Manager",
@@ -34,29 +29,27 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <OsMenuBar
-        latestVersion={null}
-        apkDownloadUrl={GITHUB_LATEST_RELEASE_FALLBACK}
-        githubUrl={GITHUB_REPO_URL}
-      />
+      <SiteHeader />
 
-      <main className="section-wrapper" style={{ paddingBlock: "36px 72px" }}>
+      <main className="page-section" style={{ paddingBlock: "32px 64px" }}>
         <div className="container" style={{ maxWidth: "860px" }}>
-          <div style={{ marginBottom: "20px" }}>
-            <Link href="/" className="btn btn-secondary btn-sm">
-              &larr; Back to My File OS
+          <div style={{ marginBottom: "18px" }}>
+            <Link href="/" className="btn btn-transparent btn-sm">
+              &larr; BACK TO MY FILE
             </Link>
           </div>
 
-          <OsWindow
-            title="PRIVACY_POLICY.TXT"
-            badge={<span className="chip chip-maroon">LEGAL</span>}
-          >
-            <article className="blog-prose">
+          <div className="frame-outer">
+            <div className="frame-topbar">
+              <span>PRIVACY_POLICY.TXT</span>
+              <span>LEGAL DOCUMENTATION</span>
+            </div>
+
+            <article className="glass-reading blog-prose" style={{ border: 0, borderRadius: 0, padding: "28px" }}>
               <h1 className="headline-lg" style={{ marginBottom: "8px" }}>
                 Privacy Policy
               </h1>
-              <p className="code-sm" style={{ color: "var(--text-muted)", marginBottom: "24px" }}>
+              <p className="code-sm" style={{ color: "var(--ink-secondary)", marginBottom: "24px" }}>
                 LAST UPDATED: DECEMBER 2, 2026
               </p>
 
@@ -193,25 +186,17 @@ export default function PrivacyPage() {
               <p>
                 By using My File, you consent to this Privacy Policy. For questions or requests,
                 please visit{" "}
-                <a
-                  href={GITHUB_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
                   github.com/ikykalok/File-App
                 </a>
                 .
               </p>
             </article>
-          </OsWindow>
+          </div>
         </div>
       </main>
 
-      <OsTaskbar
-        apkDownloadUrl={GITHUB_LATEST_RELEASE_FALLBACK}
-        githubUrl={GITHUB_REPO_URL}
-        releasesUrl={GITHUB_RELEASES_URL}
-      />
+      <SiteFooter />
     </>
   );
 }

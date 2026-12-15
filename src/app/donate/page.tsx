@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { OsWindow } from "@/components/OsWindow";
 
 export default function DonatePage() {
   useEffect(() => {
@@ -46,25 +45,26 @@ export default function DonatePage() {
   return (
     <main className="donate-wrapper">
       <h1 className="sr-only">Support My File Development</h1>
-      <OsWindow
-        title="SUPPORT_REDIRECT.EXE"
-        badge={<span className="chip chip-butter">COFFEE</span>}
-      >
-        <div style={{ display: "grid", gap: "16px", textAlign: "center", padding: "12px 6px" }}>
+      <div className="frame-outer" style={{ width: "min(440px, 100%)" }}>
+        <div className="frame-topbar">
+          <span>SUPPORT_REDIRECT</span>
+          <span>COFFEE</span>
+        </div>
+        <div className="glass-reading" style={{ border: 0, borderRadius: 0, padding: "28px", display: "grid", gap: "16px", textAlign: "center" }}>
           <p style={{ margin: 0, fontWeight: 600 }}>Taking you to the support page...</p>
 
           <div className="progress-container">
             <div className="progress-bar" id="progress-bar"></div>
           </div>
-          <div className="redirect-text">
+          <div className="code-sm" style={{ color: "var(--ink-secondary)" }}>
             Redirecting in <span id="countdown">5</span>s...
           </div>
 
-          <button id="skip-btn" type="button" className="btn btn-primary">
-            Skip &amp; Open Now
+          <button id="skip-btn" type="button" className="btn btn-maroon">
+            SKIP &amp; OPEN NOW
           </button>
         </div>
-      </OsWindow>
+      </div>
     </main>
   );
 }

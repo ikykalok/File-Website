@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { OsWindow } from "./OsWindow";
 import { PixelIcon } from "./PixelIcon";
 
 interface AboutSupportSectionProps {
@@ -42,7 +41,7 @@ export function AboutSupportSection({
   return (
     <section
       id="about"
-      className="section-wrapper"
+      className="page-section"
       aria-label="About and Support"
     >
       <div
@@ -50,109 +49,123 @@ export function AboutSupportSection({
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          gap: "24px",
+          gap: "20px",
         }}
       >
-        {/* Left Window: About */}
-        <OsWindow
-          title="ABOUT_ALOK.TXT"
-          badge={<span className="chip chip-maroon">BUILT BY A STUDENT</span>}
+        {/* Left Box: About */}
+        <article
+          className="glass-box"
+          style={{
+            padding: "24px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            gap: "20px",
+          }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: "18px", height: "100%", justifyContent: "space-between" }}>
-            <div>
-              <h2 className="headline-md" style={{ marginBottom: "10px" }}>
-                Hi, I&apos;m Alok.
-              </h2>
-              <p style={{ margin: 0, color: "var(--text-secondary)", lineHeight: 1.6 }}>
-                I&apos;m a student and independent developer who built My File out of a passion for a
-                clean, ad-free, offline-first file manager on Android — combining thoughtful design,
-                fast storage performance, and open development without corporate clutter.
-              </p>
-            </div>
-
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "12px" }}>
-              <a
-                href="https://github.com/ikykalok"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                <PixelIcon name="github" size={16} />
-                <span>GitHub</span>
-              </a>
-              <a
-                href="https://www.instagram.com/itsalok"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                <PixelIcon name="about" size={16} />
-                <span>Instagram</span>
-              </a>
-            </div>
+          <div>
+            <span className="tag tag-maroon" style={{ marginBottom: "14px" }}>
+              BUILT BY A STUDENT
+            </span>
+            <h2 className="headline-md" style={{ marginBottom: "10px" }}>
+              Hi, I&apos;m Alok.
+            </h2>
+            <p style={{ margin: 0, color: "var(--ink-secondary)" }}>
+              I&apos;m a student and independent developer who built My File out of a passion for a
+              clean, ad-free, offline-first file manager on Android — combining thoughtful design,
+              fast storage performance, and open development without corporate clutter.
+            </p>
           </div>
-        </OsWindow>
 
-        {/* Right Window: Support & Download */}
-        <OsWindow
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "10px" }}>
+            <a
+              href="https://github.com/ikykalok"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-transparent"
+            >
+              <PixelIcon name="github" size={16} />
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.instagram.com/itsalok"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-transparent"
+            >
+              <PixelIcon name="about" size={16} />
+              <span>Instagram</span>
+            </a>
+          </div>
+        </article>
+
+        {/* Right Box: Support & Download */}
+        <article
           id="support"
-          title="SUPPORT_AND_DOWNLOAD.EXE"
-          badge={<span className="chip chip-coral">READY TO EXPLORE?</span>}
+          className="glass-box"
+          style={{
+            padding: "24px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            gap: "20px",
+          }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: "18px", height: "100%", justifyContent: "space-between" }}>
-            <div>
-              <h2 className="headline-md" style={{ marginBottom: "10px" }}>
-                Get My File on Android.
-              </h2>
-              <p style={{ margin: 0, color: "var(--text-secondary)", lineHeight: 1.6 }}>
-                Download the latest verified APK release directly, or fuel independent open-source
-                development.{latestVersion ? ` (${latestVersion})` : ""}
-              </p>
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "12px" }}>
-                <a
-                  href={apkDownloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary"
-                >
-                  <PixelIcon name="download" size={16} />
-                  <span>Download App</span>
-                </a>
-                <a
-                  href="https://buymeacoffee.com/ikyk"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary"
-                >
-                  <PixelIcon name="support" size={16} />
-                  <span>Buy Me a Coffee</span>
-                </a>
-              </div>
-              <button
-                type="button"
-                onClick={handleCopyUpi}
-                className="btn btn-secondary"
-                style={{ width: "100%" }}
-                aria-live="polite"
-              >
-                {copied ? (
-                  <>
-                    <PixelIcon name="check" size={16} />
-                    <span className="code-sm">COPIED: {UPI_ID}</span>
-                  </>
-                ) : (
-                  <>
-                    <PixelIcon name="sparkles" size={16} />
-                    <span className="code-sm">SUPPORT ({UPI_ID})</span>
-                  </>
-                )}
-              </button>
-            </div>
+          <div>
+            <span className="tag tag-amber" style={{ marginBottom: "14px" }}>
+              READY TO EXPLORE?
+            </span>
+            <h2 className="headline-md" style={{ marginBottom: "10px" }}>
+              Get My File on Android.
+            </h2>
+            <p style={{ margin: 0, color: "var(--ink-secondary)" }}>
+              Download the latest verified APK release directly, or fuel independent open-source
+              development.{latestVersion ? ` (${latestVersion})` : ""}
+            </p>
           </div>
-        </OsWindow>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "10px" }}>
+              <a
+                href={apkDownloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-maroon"
+              >
+                <PixelIcon name="download" size={16} />
+                <span>Download App</span>
+              </a>
+              <a
+                href="https://buymeacoffee.com/ikyk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-amber"
+              >
+                <PixelIcon name="support" size={16} />
+                <span>Buy Me a Coffee</span>
+              </a>
+            </div>
+            <button
+              type="button"
+              onClick={handleCopyUpi}
+              className="btn btn-transparent"
+              style={{ width: "100%" }}
+              aria-live="polite"
+            >
+              {copied ? (
+                <>
+                  <PixelIcon name="check" size={16} />
+                  <span>COPIED: {UPI_ID}</span>
+                </>
+              ) : (
+                <>
+                  <PixelIcon name="sparkles" size={16} />
+                  <span>SUPPORT ({UPI_ID})</span>
+                </>
+              )}
+            </button>
+          </div>
+        </article>
       </div>
     </section>
   );

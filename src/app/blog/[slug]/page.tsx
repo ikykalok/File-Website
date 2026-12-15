@@ -3,14 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/lib/blog";
-import { OsMenuBar } from "@/components/OsMenuBar";
-import { OsWindow } from "@/components/OsWindow";
-import { OsTaskbar } from "@/components/OsTaskbar";
-import {
-  GITHUB_LATEST_RELEASE_FALLBACK,
-  GITHUB_RELEASES_URL,
-  GITHUB_REPO_URL,
-} from "@/lib/github";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { GITHUB_LATEST_RELEASE_FALLBACK } from "@/lib/github";
 import { DEVELOPER, SITE_LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -139,33 +134,25 @@ export default async function BlogPostPage({
 
   return (
     <>
-      <OsMenuBar
-        latestVersion={null}
-        apkDownloadUrl={GITHUB_LATEST_RELEASE_FALLBACK}
-        githubUrl={GITHUB_REPO_URL}
-      />
+      <SiteHeader />
 
-      <main className="section-wrapper" style={{ paddingBlock: "36px 72px" }}>
+      <main className="page-section" style={{ paddingBlock: "32px 64px" }}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
         />
 
-        <div className="container" style={{ maxWidth: "920px" }}>
+        <div className="container" style={{ maxWidth: "900px" }}>
           {/* Breadcrumbs */}
           <nav
             aria-label="Breadcrumb"
-            className="code-sm"
+            className="code-sm glass-box"
             style={{
-              display: "flex",
+              display: "inline-flex",
               flexWrap: "wrap",
               gap: "8px",
-              color: "var(--os-cream)",
               marginBottom: "18px",
               padding: "6px 12px",
-              background: "var(--ink)",
-              borderRadius: "6px",
-              width: "fit-content",
             }}
           >
             <Link href="/" style={{ textDecoration: "underline" }}>
@@ -176,162 +163,144 @@ export default async function BlogPostPage({
               Blog
             </Link>
             <span>/</span>
-            <span style={{ color: "var(--accent-butter)" }}>{post.category}</span>
+            <span style={{ color: "var(--accent-maroon)", fontWeight: 700 }}>{post.category}</span>
           </nav>
 
-          {/* Article Window */}
-          <OsWindow
-            title={`${post.slug.slice(0, 28).toUpperCase()}.MDX`}
-            badge={<span className="chip chip-maroon">{post.category}</span>}
-          >
-            <header
-              style={{
-                paddingBottom: "22px",
-                marginBottom: "24px",
-                borderBottom: "2px solid var(--ink)",
-              }}
-            >
-              <div
-                className="code-sm"
-                style={{
-                  color: "var(--text-muted)",
-                  marginBottom: "10px",
-                }}
-              >
-                {post.readingTime} · UPDATED {post.updatedAt}
-              </div>
-              <h1 className="headline-lg" style={{ marginBottom: "12px" }}>
-                {post.title}
-              </h1>
-              <p
-                style={{
-                  fontSize: "17px",
-                  color: "var(--text-secondary)",
-                  lineHeight: 1.6,
-                  margin: 0,
-                }}
-              >
-                {post.description}
-              </p>
-            </header>
+          {/* Article Container */}
+          <div className="frame-outer">
+            <div className="frame-topbar">
+              <span>{post.slug.slice(0, 32).toUpperCase()}.MDX</span>
+              <span>{post.readingTime}</span>
+            </div>
 
-            {/* Table of Contents */}
-            {post.headings.length > 0 && (
-              <aside
+            <div className="glass-reading" style={{ border: 0, borderRadius: 0, padding: "28px" }}>
+              <header
                 style={{
-                  background: "var(--surface-panel)",
-                  border: "1.5px solid var(--ink)",
-                  borderRadius: "8px",
-                  padding: "16px 20px",
-                  marginBottom: "24px",
+                  paddingBottom: "20px",
+                  marginBottom: "22px",
+                  borderBottom: "1.5px solid var(--ink-border)",
                 }}
               >
-                <strong
-                  className="pixel-label"
-                  style={{ display: "block", marginBottom: "10px", color: "var(--ink)" }}
-                >
-                  IN THIS GUIDE
-                </strong>
-                <ul
-                  style={{
-                    margin: 0,
-                    paddingLeft: "18px",
-                    display: "grid",
-                    gap: "6px",
-                    fontSize: "14px",
-                  }}
-                >
-                  {post.headings
-                    .filter((h) => h.level === 2)
-                    .map((h) => (
-                      <li key={h.id}>
-                        <a
-                          href={`#${h.id}`}
-                          style={{ fontWeight: 600, textDecoration: "underline" }}
-                        >
-                          {h.text}
-                        </a>
-                      </li>
-                    ))}
-                </ul>
-              </aside>
-            )}
-
-            {/* MDX Body */}
-            <article className="blog-prose">
-              <MDXRemote source={post.content} />
-            </article>
-          </OsWindow>
-
-          {/* CTA Window */}
-          <div style={{ marginTop: "28px" }}>
-            <OsWindow title="GET_MY_FILE.APK" badge={<span className="chip chip-lime">FREE</span>}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                  gap: "16px",
-                }}
-              >
-                <div>
-                  <strong className="headline-sm" style={{ display: "block", marginBottom: "4px" }}>
-                    Manage your Android files faster with My File
-                  </strong>
-                  <span style={{ fontSize: "14px", color: "var(--text-secondary)" }}>
-                    Clean storage analysis, built-in viewers, cloud drives, and local network access.
+                <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap", marginBottom: "12px" }}>
+                  <span className="tag tag-maroon">{post.category}</span>
+                  <span className="code-sm" style={{ color: "var(--ink-secondary)" }}>
+                    UPDATED {post.updatedAt}
                   </span>
                 </div>
-                <a
-                  href={GITHUB_LATEST_RELEASE_FALLBACK}
-                  className="btn btn-primary"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <h1 className="headline-lg" style={{ marginBottom: "12px" }}>
+                  {post.title}
+                </h1>
+                <p style={{ fontSize: "15px", color: "var(--ink-secondary)", margin: 0 }}>
+                  {post.description}
+                </p>
+              </header>
+
+              {/* Table of Contents */}
+              {post.headings.length > 0 && (
+                <aside
+                  className="glass-box"
+                  style={{
+                    padding: "16px 20px",
+                    marginBottom: "24px",
+                  }}
                 >
-                  Download Free APK
-                </a>
+                  <strong
+                    className="font-pixel"
+                    style={{ display: "block", fontSize: "12px", marginBottom: "10px" }}
+                  >
+                    IN THIS GUIDE
+                  </strong>
+                  <ul
+                    style={{
+                      margin: 0,
+                      paddingLeft: "18px",
+                      display: "grid",
+                      gap: "6px",
+                      fontSize: "13px",
+                    }}
+                  >
+                    {post.headings
+                      .filter((h) => h.level === 2)
+                      .map((h) => (
+                        <li key={h.id}>
+                          <a
+                            href={`#${h.id}`}
+                            style={{ fontWeight: 600, textDecoration: "underline" }}
+                          >
+                            {h.text}
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
+                </aside>
+              )}
+
+              {/* MDX Body */}
+              <article className="blog-prose">
+                <MDXRemote source={post.content} />
+              </article>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="glass-reading" style={{ marginTop: "24px", padding: "22px" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: "16px",
+              }}
+            >
+              <div>
+                <strong className="headline-sm" style={{ display: "block", marginBottom: "4px" }}>
+                  Manage your Android files faster with My File
+                </strong>
+                <span style={{ fontSize: "13px", color: "var(--ink-secondary)" }}>
+                  Clean storage analysis, built-in viewers, cloud drives, and local network access.
+                </span>
               </div>
-            </OsWindow>
+              <a
+                href={GITHUB_LATEST_RELEASE_FALLBACK}
+                className="btn btn-maroon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                DOWNLOAD FREE APK
+              </a>
+            </div>
           </div>
 
           {/* Related Posts */}
           {related.length > 0 && (
-            <section style={{ marginTop: "36px" }}>
-              <h2
-                className="headline-md"
-                style={{
-                  marginBottom: "16px",
-                  color: "var(--os-cream)",
-                }}
-              >
+            <section style={{ marginTop: "32px" }}>
+              <h2 className="headline-md" style={{ marginBottom: "14px" }}>
                 Related guides
               </h2>
               <div
                 style={{
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-                  gap: "16px",
+                  gap: "14px",
                 }}
               >
                 {related.map((r) => (
                   <Link
                     key={r.slug}
                     href={`/blog/${r.slug}`}
-                    className="os-panel"
-                    style={{ textDecoration: "none" }}
+                    className="glass-reading"
+                    style={{ padding: "16px", textDecoration: "none" }}
                   >
-                    <div className="os-panel-header" style={{ padding: "8px 14px" }}>
-                      <span className="code-sm">{r.category}</span>
-                    </div>
-                    <div className="os-panel-content">
-                      <h3 className="headline-sm" style={{ fontSize: "18px", marginBottom: "8px" }}>
-                        {r.title}
-                      </h3>
-                      <span className="code-sm" style={{ color: "var(--accent-coral)", fontWeight: 700 }}>
-                        READ &rarr;
-                      </span>
-                    </div>
+                    <span className="code-sm" style={{ color: "var(--ink-secondary)" }}>
+                      {r.category}
+                    </span>
+                    <h3 className="headline-sm" style={{ margin: "6px 0 8px" }}>
+                      {r.title}
+                    </h3>
+                    <span className="code-sm" style={{ color: "var(--accent-maroon)", fontWeight: 700 }}>
+                      READ &rarr;
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -340,11 +309,7 @@ export default async function BlogPostPage({
         </div>
       </main>
 
-      <OsTaskbar
-        apkDownloadUrl={GITHUB_LATEST_RELEASE_FALLBACK}
-        githubUrl={GITHUB_REPO_URL}
-        releasesUrl={GITHUB_RELEASES_URL}
-      />
+      <SiteFooter />
     </>
   );
 }

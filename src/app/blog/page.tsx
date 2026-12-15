@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPostsMeta } from "@/lib/blog";
 import { BlogIndexClient } from "@/components/BlogIndexClient";
-import { OsMenuBar } from "@/components/OsMenuBar";
-import { OsWindow } from "@/components/OsWindow";
-import { OsTaskbar } from "@/components/OsTaskbar";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { DEVELOPER, SITE_LOGO_URL, SITE_NAME, SITE_URL } from "@/lib/site";
-import { GITHUB_LATEST_RELEASE_FALLBACK, GITHUB_RELEASES_URL, GITHUB_REPO_URL } from "@/lib/github";
 
 export const metadata: Metadata = {
   title: "My File Blog — Android Storage, File & Transfer Guides",
@@ -90,13 +88,9 @@ export default function BlogIndexPage() {
 
   return (
     <>
-      <OsMenuBar
-        latestVersion={null}
-        apkDownloadUrl={GITHUB_LATEST_RELEASE_FALLBACK}
-        githubUrl={GITHUB_REPO_URL}
-      />
+      <SiteHeader />
 
-      <main className="section-wrapper" style={{ paddingBlock: "36px 72px" }}>
+      <main className="page-section" style={{ paddingBlock: "32px 64px" }}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
@@ -110,53 +104,53 @@ export default function BlogIndexPage() {
               alignItems: "center",
               flexWrap: "wrap",
               gap: "12px",
-              marginBottom: "24px",
+              marginBottom: "20px",
             }}
           >
-            <Link href="/" className="btn btn-secondary btn-sm">
-              &larr; Back to My File OS
+            <Link href="/" className="btn btn-transparent btn-sm">
+              &larr; BACK TO MY FILE
             </Link>
-            <span className="chip chip-butter">{posts.length} GUIDES PUBLISHED</span>
+            <span className="tag tag-lime">{posts.length} GUIDES PUBLISHED</span>
           </div>
 
-          <OsWindow
-            title="MY_FILE_BLOG.DIR"
-            badge={<span className="chip chip-lime">GUIDES</span>}
-          >
-            <header
-              style={{
-                marginBottom: "28px",
-                paddingBottom: "20px",
-                borderBottom: "2px solid var(--ink)",
-              }}
-            >
-              <h1 className="headline-display" style={{ marginBottom: "10px" }}>
-                My File <span style={{ color: "var(--accent-coral)" }}>Blog</span>
-              </h1>
-              <p
+          <div className="frame-outer">
+            <div className="frame-topbar">
+              <span>MY_FILE_BLOG — GUIDES &amp; TUTORIALS</span>
+              <span>{posts.length} ARTICLES</span>
+            </div>
+
+            <div style={{ padding: "24px" }}>
+              <header
+                className="glass-box"
                 style={{
-                  fontSize: "16px",
-                  color: "var(--text-secondary)",
-                  lineHeight: 1.6,
-                  margin: 0,
-                  maxWidth: "740px",
+                  padding: "22px",
+                  marginBottom: "24px",
                 }}
               >
-                Clear, tested guides on Android storage cleanup, offline file management, Wi-Fi PC
-                transfers, and getting the most out of My File.
-              </p>
-            </header>
+                <h1 className="headline-display" style={{ marginBottom: "10px" }}>
+                  MY FILE <span style={{ color: "var(--accent-maroon)" }}>BLOG</span>
+                </h1>
+                <p
+                  style={{
+                    fontSize: "14px",
+                    color: "var(--ink-secondary)",
+                    lineHeight: 1.65,
+                    margin: 0,
+                    maxWidth: "740px",
+                  }}
+                >
+                  Clear, tested guides on Android storage cleanup, offline file management, Wi-Fi
+                  PC transfers, and getting the most out of My File.
+                </p>
+              </header>
 
-            <BlogIndexClient posts={posts} categories={categories} />
-          </OsWindow>
+              <BlogIndexClient posts={posts} categories={categories} />
+            </div>
+          </div>
         </div>
       </main>
 
-      <OsTaskbar
-        apkDownloadUrl={GITHUB_LATEST_RELEASE_FALLBACK}
-        githubUrl={GITHUB_REPO_URL}
-        releasesUrl={GITHUB_RELEASES_URL}
-      />
+      <SiteFooter />
     </>
   );
 }

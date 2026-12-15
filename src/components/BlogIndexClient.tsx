@@ -38,12 +38,10 @@ export function BlogIndexClient({
     <div>
       {/* Search & Category Filters */}
       <div
+        className="glass-box"
         style={{
-          background: "var(--surface-panel)",
-          border: "1.5px solid var(--ink)",
-          borderRadius: "8px",
           padding: "16px",
-          marginBottom: "24px",
+          marginBottom: "22px",
           display: "flex",
           flexDirection: "column",
           gap: "12px",
@@ -62,10 +60,10 @@ export function BlogIndexClient({
             width: "100%",
             minHeight: "42px",
             padding: "10px 14px",
-            borderRadius: "6px",
-            border: "1.5px solid var(--ink)",
-            background: "#FFFFFF",
-            fontSize: "14px",
+            borderRadius: "3px",
+            border: "1.5px solid var(--ink-border)",
+            background: "rgba(255, 255, 255, 0.85)",
+            fontSize: "13px",
             color: "var(--ink)",
             outline: "none",
           }}
@@ -81,7 +79,7 @@ export function BlogIndexClient({
                   setActiveCategory(cat);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className={`chip ${active ? "chip-butter" : "chip-cream"}`}
+                className={`tag ${active ? "tag-maroon" : "tag-transparent"}`}
                 style={{ cursor: "pointer" }}
               >
                 {cat}
@@ -89,26 +87,18 @@ export function BlogIndexClient({
             );
           })}
         </div>
-        <div className="code-sm" style={{ color: "var(--text-muted)" }}>
+        <div className="code-sm" style={{ color: "var(--ink-secondary)" }}>
           SHOWING {visiblePosts.length} OF {filtered.length} ARTICLES
         </div>
       </div>
 
       {/* Post Grid */}
       {visiblePosts.length === 0 ? (
-        <div
-          style={{
-            background: "var(--surface-panel)",
-            border: "1.5px solid var(--ink)",
-            borderRadius: "8px",
-            padding: "48px 24px",
-            textAlign: "center",
-          }}
-        >
+        <div className="glass-box" style={{ padding: "48px 24px", textAlign: "center" }}>
           <h2 className="headline-sm" style={{ marginBottom: "8px" }}>
             No matching guides found
           </h2>
-          <p style={{ color: "var(--text-muted)", margin: 0 }}>
+          <p style={{ color: "var(--ink-secondary)", margin: 0 }}>
             Try another keyword or switch back to All categories.
           </p>
         </div>
@@ -117,57 +107,59 @@ export function BlogIndexClient({
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))",
-            gap: "18px",
+            gap: "16px",
           }}
         >
           {visiblePosts.map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="os-panel"
+              className="glass-reading"
               style={{
+                padding: "18px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: "14px",
                 textDecoration: "none",
-                transition: "transform 0.1s ease",
               }}
             >
-              <div className="os-panel-header" style={{ padding: "10px 14px" }}>
-                <span className="chip chip-maroon">{post.category}</span>
-                <span className="code-sm" style={{ color: "var(--text-muted)" }}>
-                  {post.readingTime}
-                </span>
-              </div>
-              <div
-                className="os-panel-content"
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: "14px",
-                }}
-              >
-                <div>
-                  <h2 className="headline-sm" style={{ marginBottom: "8px" }}>
-                    {post.title}
-                  </h2>
-                  <p style={{ fontSize: "14px", color: "var(--text-secondary)", margin: 0, lineHeight: 1.55 }}>
-                    {post.description}
-                  </p>
-                </div>
+              <div>
                 <div
-                  className="code-sm"
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    paddingTop: "10px",
-                    borderTop: "1.5px solid var(--ink)",
+                    gap: "8px",
+                    marginBottom: "12px",
                   }}
                 >
-                  <span>{post.date}</span>
-                  <span style={{ color: "var(--accent-coral)", fontWeight: 700 }}>
-                    READ GUIDE &rarr;
+                  <span className="tag tag-maroon">{post.category}</span>
+                  <span className="code-sm" style={{ color: "var(--ink-secondary)" }}>
+                    {post.readingTime}
                   </span>
                 </div>
+                <h2 className="headline-sm" style={{ marginBottom: "8px" }}>
+                  {post.title}
+                </h2>
+                <p style={{ fontSize: "13px", color: "var(--ink-secondary)", margin: 0 }}>
+                  {post.description}
+                </p>
+              </div>
+              <div
+                className="code-sm"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  paddingTop: "10px",
+                  borderTop: "1px solid var(--ink-border)",
+                }}
+              >
+                <span>{post.date}</span>
+                <span style={{ color: "var(--accent-maroon)", fontWeight: 700 }}>
+                  READ GUIDE &rarr;
+                </span>
               </div>
             </Link>
           ))}
@@ -176,13 +168,13 @@ export function BlogIndexClient({
 
       {/* Load More */}
       {hasMore && (
-        <div style={{ textAlign: "center", marginTop: "28px" }}>
+        <div style={{ textAlign: "center", marginTop: "24px" }}>
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-maroon"
             onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
           >
-            Load more articles ({filtered.length - visibleCount} remaining)
+            LOAD MORE ARTICLES ({filtered.length - visibleCount} REMAINING)
           </button>
         </div>
       )}
