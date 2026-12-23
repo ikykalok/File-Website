@@ -136,23 +136,23 @@ export default async function BlogPostPage({
     <>
       <SiteHeader />
 
-      <main className="page-section" style={{ paddingBlock: "32px 64px" }}>
+      <main className="page-section" style={{ paddingBlock: "36px 72px" }}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
         />
 
-        <div className="container" style={{ maxWidth: "900px" }}>
+        <div className="container" style={{ maxWidth: "880px" }}>
           {/* Breadcrumbs */}
           <nav
             aria-label="Breadcrumb"
-            className="code-sm glass-box"
+            className="label-sm"
             style={{
               display: "inline-flex",
               flexWrap: "wrap",
               gap: "8px",
               marginBottom: "18px",
-              padding: "6px 12px",
+              color: "var(--color-tertiary)",
             }}
           >
             <Link href="/" style={{ textDecoration: "underline" }}>
@@ -163,87 +163,80 @@ export default async function BlogPostPage({
               Blog
             </Link>
             <span>/</span>
-            <span style={{ color: "var(--accent-maroon)", fontWeight: 700 }}>{post.category}</span>
+            <span style={{ color: "var(--color-primary)", fontWeight: 700 }}>{post.category}</span>
           </nav>
 
-          {/* Article Container */}
-          <div className="frame-outer">
-            <div className="frame-topbar">
-              <span>{post.slug.slice(0, 32).toUpperCase()}.MDX</span>
-              <span>{post.readingTime}</span>
-            </div>
+          {/* Article Sheet */}
+          <div className="paper-card" style={{ padding: "32px" }}>
+            <header
+              style={{
+                paddingBottom: "22px",
+                marginBottom: "24px",
+                borderBottom: "1px solid rgba(124, 124, 116, 0.28)",
+              }}
+            >
+              <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap", marginBottom: "14px" }}>
+                <span className="editorial-pill editorial-pill-green">{post.category}</span>
+                <span className="label-sm" style={{ color: "var(--color-tertiary)" }}>
+                  {post.readingTime} · Updated {post.updatedAt}
+                </span>
+              </div>
+              <h1 className="headline-lg" style={{ marginBottom: "14px" }}>
+                {post.title}
+              </h1>
+              <p className="body-lg" style={{ color: "rgba(42, 40, 37, 0.82)", margin: 0 }}>
+                {post.description}
+              </p>
+            </header>
 
-            <div className="glass-reading" style={{ border: 0, borderRadius: 0, padding: "28px" }}>
-              <header
+            {/* Table of Contents */}
+            {post.headings.length > 0 && (
+              <aside
+                className="paper-card-soft"
                 style={{
-                  paddingBottom: "20px",
-                  marginBottom: "22px",
-                  borderBottom: "1.5px solid var(--ink-border)",
+                  padding: "18px 22px",
+                  marginBottom: "26px",
                 }}
               >
-                <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap", marginBottom: "12px" }}>
-                  <span className="tag tag-maroon">{post.category}</span>
-                  <span className="code-sm" style={{ color: "var(--ink-secondary)" }}>
-                    UPDATED {post.updatedAt}
-                  </span>
-                </div>
-                <h1 className="headline-lg" style={{ marginBottom: "12px" }}>
-                  {post.title}
-                </h1>
-                <p style={{ fontSize: "15px", color: "var(--ink-secondary)", margin: 0 }}>
-                  {post.description}
-                </p>
-              </header>
-
-              {/* Table of Contents */}
-              {post.headings.length > 0 && (
-                <aside
-                  className="glass-box"
+                <strong
+                  className="label-md"
+                  style={{ display: "block", marginBottom: "10px", color: "var(--color-primary)" }}
+                >
+                  In this guide
+                </strong>
+                <ul
                   style={{
-                    padding: "16px 20px",
-                    marginBottom: "24px",
+                    margin: 0,
+                    paddingLeft: "18px",
+                    display: "grid",
+                    gap: "6px",
+                    fontSize: "14px",
                   }}
                 >
-                  <strong
-                    className="font-pixel"
-                    style={{ display: "block", fontSize: "12px", marginBottom: "10px" }}
-                  >
-                    IN THIS GUIDE
-                  </strong>
-                  <ul
-                    style={{
-                      margin: 0,
-                      paddingLeft: "18px",
-                      display: "grid",
-                      gap: "6px",
-                      fontSize: "13px",
-                    }}
-                  >
-                    {post.headings
-                      .filter((h) => h.level === 2)
-                      .map((h) => (
-                        <li key={h.id}>
-                          <a
-                            href={`#${h.id}`}
-                            style={{ fontWeight: 600, textDecoration: "underline" }}
-                          >
-                            {h.text}
-                          </a>
-                        </li>
-                      ))}
-                  </ul>
-                </aside>
-              )}
+                  {post.headings
+                    .filter((h) => h.level === 2)
+                    .map((h) => (
+                      <li key={h.id}>
+                        <a
+                          href={`#${h.id}`}
+                          style={{ fontWeight: 600, textDecoration: "underline", color: "var(--color-on-surface)" }}
+                        >
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              </aside>
+            )}
 
-              {/* MDX Body */}
-              <article className="blog-prose">
-                <MDXRemote source={post.content} />
-              </article>
-            </div>
+            {/* MDX Body */}
+            <article className="blog-prose">
+              <MDXRemote source={post.content} />
+            </article>
           </div>
 
           {/* CTA */}
-          <div className="glass-reading" style={{ marginTop: "24px", padding: "22px" }}>
+          <div className="paper-card" style={{ marginTop: "24px", padding: "24px" }}>
             <div
               style={{
                 display: "flex",
@@ -257,49 +250,49 @@ export default async function BlogPostPage({
                 <strong className="headline-sm" style={{ display: "block", marginBottom: "4px" }}>
                   Manage your Android files faster with My File
                 </strong>
-                <span style={{ fontSize: "13px", color: "var(--ink-secondary)" }}>
+                <span className="body-sm" style={{ color: "rgba(42, 40, 37, 0.82)" }}>
                   Clean storage analysis, built-in viewers, cloud drives, and local network access.
                 </span>
               </div>
               <a
                 href={GITHUB_LATEST_RELEASE_FALLBACK}
-                className="btn btn-maroon"
+                className="button-primary"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                DOWNLOAD FREE APK
+                Download free APK
               </a>
             </div>
           </div>
 
           {/* Related Posts */}
           {related.length > 0 && (
-            <section style={{ marginTop: "32px" }}>
-              <h2 className="headline-md" style={{ marginBottom: "14px" }}>
+            <section style={{ marginTop: "36px" }}>
+              <h2 className="headline-md" style={{ marginBottom: "16px" }}>
                 Related guides
               </h2>
               <div
                 style={{
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-                  gap: "14px",
+                  gap: "16px",
                 }}
               >
                 {related.map((r) => (
                   <Link
                     key={r.slug}
                     href={`/blog/${r.slug}`}
-                    className="glass-reading"
-                    style={{ padding: "16px", textDecoration: "none" }}
+                    className="paper-card"
+                    style={{ padding: "18px", textDecoration: "none" }}
                   >
-                    <span className="code-sm" style={{ color: "var(--ink-secondary)" }}>
+                    <span className="label-sm" style={{ color: "var(--color-tertiary)" }}>
                       {r.category}
                     </span>
-                    <h3 className="headline-sm" style={{ margin: "6px 0 8px" }}>
+                    <h3 className="headline-sm" style={{ margin: "6px 0 10px" }}>
                       {r.title}
                     </h3>
-                    <span className="code-sm" style={{ color: "var(--accent-maroon)", fontWeight: 700 }}>
-                      READ &rarr;
+                    <span className="label-sm" style={{ color: "var(--color-primary)", fontWeight: 700 }}>
+                      Read &rarr;
                     </span>
                   </Link>
                 ))}

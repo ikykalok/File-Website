@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AboutSupportSection } from "@/components/AboutSupportSection";
-import { PixelIcon, type PixelIconName } from "@/components/PixelIcon";
+import { EditorialIcon, type EditorialIconName } from "@/components/EditorialIcon";
 import { HOME_FAQS } from "@/lib/site";
 import {
   fetchGitHubReleaseStats,
@@ -17,42 +17,42 @@ import {
 
 const features: Array<{
   tag: string;
-  icon: PixelIconName;
+  icon: EditorialIconName;
   title: string;
   text: string;
 }> = [
   {
-    tag: "LOCAL",
+    tag: "Local",
     icon: "folder",
     title: "Internal storage & SD cards",
     text: "Browse, copy, move, batch-rename, and sort local folders, SD cards, and hidden files without switching apps.",
   },
   {
-    tag: "CLOUD",
+    tag: "Cloud",
     icon: "cloud",
     title: "7 cloud drives connected",
     text: "Link Google Drive, Dropbox, OneDrive, Box, Nextcloud, pCloud, and Yandex directly from your phone.",
   },
   {
-    tag: "INSIGHTS",
+    tag: "Insights",
     icon: "storage",
     title: "Visual storage analysis",
     text: "Spot oversized videos, duplicate media, and old APK installers in Downloads before your storage fills up.",
   },
   {
-    tag: "NETWORK",
-    icon: "pc",
+    tag: "Network",
+    icon: "network",
     title: "Wireless PC & NAS transfers",
     text: "Move photos and folders over local Wi-Fi using SMB, FTP, SFTP, and WebDAV without a USB cable.",
   },
   {
-    tag: "VIEWERS",
+    tag: "Viewers",
     icon: "viewers",
     title: "6 built-in offline viewers",
     text: "Open images, PDFs, audio, video, text or code files, ZIP/JAR archives, and APK or Split APK packages inside My File.",
   },
   {
-    tag: "PRIVACY",
+    tag: "Privacy",
     icon: "shield",
     title: "Private by design",
     text: "Your file activity stays on your Android device. Use every local feature offline with no account or tracking.",
@@ -93,162 +93,120 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
 
       <main id="top">
         {/* ============================================================
-            HERO SECTION — EXACT REFERENCE IMAGE 1 STRUCTURE
+            HERO SECTION — NOTYPE EDITORIAL + PRESERVED CHARACTER PEEK
            ============================================================ */}
-        <section className="page-section" style={{ paddingTop: "32px" }} aria-label="My File Overview">
+        <section className="hero-section" aria-label="My File Overview">
           <div className="container">
-            <div className="frame-outer">
-              {/* Clean Frame Top Bar (No macOS dots, No OS) */}
-              <div className="frame-topbar">
-                <div className="frame-topbar-left">
-                  <img
-                    src="/assets/my-file-logo.png?v=2"
-                    alt="My File icon"
-                    width={18}
-                    height={18}
-                    style={{
-                      width: "18px",
-                      height: "18px",
-                      objectFit: "contain",
-                      border: "1px solid var(--ink-border)",
-                      background: "#FFFFFF",
-                    }}
-                  />
-                  <span>MY_FILE.APK — ANDROID FILE MANAGER</span>
-                </div>
-                <span>{versionLabel} • APACHE-2.0</span>
-              </div>
-
-              {/* Frame Interior */}
+            <div className="hero-frame">
               <div className="hero-body">
-                {/* Main Inner Translucent Hero Box */}
-                <div className="hero-inner-card">
-                  <div
-                    style={{
-                      display: "flex",
-                      flexWrap: "wrap",
-                      alignItems: "center",
-                      gap: "8px",
-                      marginBottom: "16px",
-                    }}
-                  >
-                    <span className="tag tag-maroon">
-                      OPEN-SOURCE ANDROID FILE MANAGER
-                    </span>
-                    <span className="tag tag-transparent">
-                      {versionLabel} • GitHub Releases • ZERO ADS
-                    </span>
-                  </div>
+                <div className="hero-eyebrow">MEET</div>
 
-                  <h1 className="headline-display" style={{ marginBottom: "14px" }}>
-                    YOUR FILES.
-                    <br />
-                    YOUR PRIVACY.{" "}
-                    <span style={{ color: "var(--accent-maroon)" }}>PURE SPEED.</span>
-                  </h1>
+                {/* Architectural Drafted Wordmark */}
+                <div className="hero-wordmark-draft">
+                  <h1 className="headline-display">MY FILE</h1>
+                  <span className="draft-corner-badge" aria-hidden="true">
+                    <EditorialIcon name="folder" size={16} />
+                  </span>
+                </div>
 
-                  <p
-                    style={{
-                      margin: "0 0 22px",
-                      color: "var(--ink-secondary)",
-                      fontSize: "14px",
-                      lineHeight: 1.7,
-                      maxWidth: "620px",
-                    }}
-                  >
-                    My File is a free, offline-first Android file manager with local storage
-                    analysis, 7 cloud drives, 4 network protocols, 6 built-in viewers, and Recycle
-                    Bin — zero ads, zero tracking.
-                  </p>
+                <br />
 
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                    <a
-                      href={stats.apkDownloadUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-maroon"
-                    >
-                      <PixelIcon name="download" size={16} />
-                      <span>DOWNLOAD MY FILE APK</span>
-                    </a>
-                    <a href="#features" className="btn btn-transparent">
-                      <span>EXPLORE FEATURES ↓</span>
-                    </a>
-                    <a
-                      href={GITHUB_REPO_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-amber"
-                    >
-                      <span>GITHUB ↗</span>
-                    </a>
+                {/* Stamped Special Elite Tagline */}
+                <div className="hero-tagline-draft">
+                  <span className="hero-tagline-file-badge" aria-hidden="true">
+                    <EditorialIcon name="file" size={16} />
+                  </span>
+                  <div className="headline-lg">
+                    Stop digging.{" "}
+                    <span style={{ color: "var(--color-primary)" }}>Start finding.</span>
                   </div>
                 </div>
 
-                {/* Bottom Icon Launcher Strip (No Live Demo) */}
-                <div
-                  className="hero-icon-strip"
-                  role="navigation"
-                  aria-label="Quick links"
-                >
+                {/* Primary CTA Row */}
+                <div className="hero-cta-row">
                   <a
                     href={stats.apkDownloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="desktop-shortcut"
+                    className="button-primary"
                   >
-                    <span
-                      className="tag tag-lime"
-                      style={{ position: "absolute", top: "-8px", right: "6px" }}
-                    >
-                      LATEST
-                    </span>
-                    <PixelIcon name="download" size={28} />
-                    <span className="desktop-shortcut-label">MYFILE.APK</span>
-                    <span className="desktop-shortcut-sub">{versionLabel} • GitHub</span>
+                    <EditorialIcon name="download" size={16} />
+                    <span>Download free APK</span>
                   </a>
-
-                  <a href="#features" className="desktop-shortcut">
-                    <PixelIcon name="folder" size={28} />
-                    <span className="desktop-shortcut-label">FEATURES</span>
-                    <span className="desktop-shortcut-sub">Storage &amp; Cloud</span>
-                  </a>
-
                   <a
                     href={GITHUB_RELEASES_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="desktop-shortcut"
+                    className="button-secondary"
                   >
-                    <PixelIcon name="storage" size={28} />
-                    <span className="desktop-shortcut-label">RELEASES</span>
-                    <span className="desktop-shortcut-sub">APK Changelogs</span>
+                    <EditorialIcon name="github" size={16} />
+                    <span>Releases</span>
                   </a>
-
-                  <Link href="/blog" className="desktop-shortcut">
-                    <span
-                      className="tag tag-lime"
-                      style={{ position: "absolute", top: "-8px", right: "6px" }}
-                    >
-                      READ
-                    </span>
-                    <PixelIcon name="blog" size={28} />
-                    <span className="desktop-shortcut-label">BLOG</span>
-                    <span className="desktop-shortcut-sub">Guides &amp; Tips</span>
+                  <Link href="/blog" className="button-secondary">
+                    <EditorialIcon name="book" size={16} />
+                    <span>Blog</span>
                   </Link>
-
-                  <a href="#about" className="desktop-shortcut">
-                    <PixelIcon name="about" size={28} />
-                    <span className="desktop-shortcut-label">ABOUT</span>
-                    <span className="desktop-shortcut-sub">Alok &amp; Support</span>
+                  <a href="#features" className="button-tertiary">
+                    See how it works
                   </a>
                 </div>
 
-                {/* Clean Background-Free Character Peek (Bottom-Right) */}
+                <p className="hero-subcaption">
+                  Free for Android 5.0+. Offline-first, zero ads, open source. No sign-up, just
+                  download and go.
+                </p>
+
+                {/* Handcrafted Ecosystem Showcase (Leaves clear room for bottom-right character) */}
+                <div className="hero-ecosystem-wrap" aria-label="My File capabilities">
+                  <div className="ecosystem-arc">
+                    <span className="ecosystem-tile green" title="Local Storage">
+                      <EditorialIcon name="folder" size={20} />
+                    </span>
+                    <span className="ecosystem-tile" title="7 Cloud Drives">
+                      <EditorialIcon name="cloud" size={20} />
+                    </span>
+                    <span className="ecosystem-tile charcoal" title="Storage Analysis">
+                      <EditorialIcon name="storage" size={20} />
+                    </span>
+                    <span className="ecosystem-tile" title="SMB / FTP / SFTP / WebDAV">
+                      <EditorialIcon name="network" size={20} />
+                    </span>
+                    <span className="ecosystem-tile green" title="Built-in Viewers">
+                      <EditorialIcon name="viewers" size={20} />
+                    </span>
+                    <span className="ecosystem-tile" title="Recycle Bin">
+                      <EditorialIcon name="trash" size={20} />
+                    </span>
+                    <span className="ecosystem-tile charcoal" title="Private & Offline-First">
+                      <EditorialIcon name="shield" size={20} />
+                    </span>
+                  </div>
+
+                  <div className="keycap-centerpiece">
+                    <img
+                      src="/assets/my-file-logo.png?v=2"
+                      alt="My File app icon"
+                      width={26}
+                      height={26}
+                      style={{
+                        width: "26px",
+                        height: "26px",
+                        objectFit: "contain",
+                        borderRadius: "5px",
+                      }}
+                    />
+                    <span>local • cloud • smb</span>
+                    <span className="label-sm" style={{ color: "var(--color-tertiary)" }}>
+                      {versionLabel}
+                    </span>
+                  </div>
+                </div>
+
+                {/* PRESERVED GITHUB PROFILE CHARACTER PEEK (BOTTOM-RIGHT) */}
                 <div className="hero-character-peek" aria-hidden="true">
                   <img
                     src="/images/alok-character.png"
-                    alt="Alok character"
+                    alt="Alok GitHub profile character"
                     width={512}
                     height={507}
                   />
@@ -261,44 +219,44 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
         {/* ============================================================
             RELEASE METRICS STRIP
            ============================================================ */}
-        <section className="page-section" style={{ paddingBlock: "10px" }} aria-label="Project Metrics">
+        <section className="page-section" style={{ paddingBlock: "18px" }} aria-label="Project Metrics">
           <div
             className="container"
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-              gap: "14px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: "16px",
             }}
           >
-            <div className="glass-box" style={{ padding: "14px 16px" }}>
-              <div className="code-sm" style={{ color: "var(--ink-secondary)" }}>
-                GITHUB STARS
+            <div className="paper-card" style={{ padding: "18px 20px" }}>
+              <div className="label-sm" style={{ color: "var(--color-tertiary)" }}>
+                GitHub Stars
               </div>
-              <div className="headline-md" style={{ marginTop: "4px" }}>
+              <div className="headline-md" style={{ marginTop: "6px", color: "var(--color-primary)" }}>
                 {stats.stars !== null ? stats.stars.toLocaleString() : "—"}
               </div>
             </div>
-            <div className="glass-box" style={{ padding: "14px 16px" }}>
-              <div className="code-sm" style={{ color: "var(--ink-secondary)" }}>
-                APK DOWNLOADS
+            <div className="paper-card" style={{ padding: "18px 20px" }}>
+              <div className="label-sm" style={{ color: "var(--color-tertiary)" }}>
+                APK Downloads
               </div>
-              <div className="headline-md" style={{ marginTop: "4px" }}>
+              <div className="headline-md" style={{ marginTop: "6px", color: "var(--color-primary)" }}>
                 {stats.totalApkDownloads !== null ? stats.totalApkDownloads.toLocaleString() : "—"}
               </div>
             </div>
-            <div className="glass-box" style={{ padding: "14px 16px" }}>
-              <div className="code-sm" style={{ color: "var(--ink-secondary)" }}>
-                LATEST VERSION
+            <div className="paper-card" style={{ padding: "18px 20px" }}>
+              <div className="label-sm" style={{ color: "var(--color-tertiary)" }}>
+                Latest Version
               </div>
-              <div className="headline-md" style={{ marginTop: "4px" }}>
+              <div className="headline-md" style={{ marginTop: "6px", color: "var(--color-primary)" }}>
                 {versionLabel}
               </div>
             </div>
-            <div className="glass-box" style={{ padding: "14px 16px" }}>
-              <div className="code-sm" style={{ color: "var(--ink-secondary)" }}>
-                PUBLISHED RELEASES
+            <div className="paper-card" style={{ padding: "18px 20px" }}>
+              <div className="label-sm" style={{ color: "var(--color-tertiary)" }}>
+                Published Releases
               </div>
-              <div className="headline-md" style={{ marginTop: "4px" }}>
+              <div className="headline-md" style={{ marginTop: "6px", color: "var(--color-primary)" }}>
                 {stats.publishedReleasesCount !== null ? stats.publishedReleasesCount : "—"}
               </div>
             </div>
@@ -306,44 +264,42 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
         </section>
 
         {/* ============================================================
-            FEATURES & CAPABILITIES
+            FEATURES SECTION
            ============================================================ */}
         <section id="features" className="page-section" aria-label="Features">
           <div className="container">
-            <div className="frame-outer" style={{ padding: "24px" }}>
-              <div style={{ marginBottom: "22px" }}>
-                <span className="tag tag-maroon" style={{ marginBottom: "10px" }}>
-                  CAPABILITIES
-                </span>
-                <h2 className="headline-lg" style={{ marginBottom: "8px" }}>
-                  Built for speed &amp; control.
-                </h2>
-                <p style={{ margin: 0, color: "var(--ink-secondary)", maxWidth: "660px" }}>
-                  Manage local folders, SD cards, cloud drives, and network shares in one free
-                  Android app for Android 5.0+, with zero accounts required.
-                </p>
-              </div>
+            <div className="section-header-centered">
+              <span className="section-eyebrow">Capabilities</span>
+              <h2 className="headline-lg" style={{ marginBottom: "14px" }}>
+                Built for speed &amp; control.
+              </h2>
+              <p className="body-md" style={{ margin: 0, color: "rgba(42, 40, 37, 0.85)" }}>
+                Manage local folders, SD cards, cloud drives, and network shares in one free
+                Android app for Android 5.0+, with zero accounts required.
+              </p>
+            </div>
 
-              <div className="features-grid">
-                {features.map((feature) => (
-                  <article className="feature-box" key={feature.title}>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                      }}
-                    >
-                      <PixelIcon name={feature.icon} size={24} />
-                      <span className="tag tag-lime">{feature.tag}</span>
-                    </div>
-                    <h3 className="headline-sm">{feature.title}</h3>
-                    <p style={{ margin: 0, fontSize: "13px", color: "var(--ink-secondary)" }}>
-                      {feature.text}
-                    </p>
-                  </article>
-                ))}
-              </div>
+            <div className="features-grid">
+              {features.map((feature) => (
+                <article className="feature-card" key={feature.title}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <span className="feature-icon-circle">
+                      <EditorialIcon name={feature.icon} size={20} />
+                    </span>
+                    <span className="editorial-pill">{feature.tag}</span>
+                  </div>
+                  <h3 className="headline-sm">{feature.title}</h3>
+                  <p className="body-sm" style={{ margin: 0, color: "rgba(42, 40, 37, 0.82)" }}>
+                    {feature.text}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -357,87 +313,91 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: "20px",
+              gap: "22px",
             }}
           >
             {/* Storage Analysis Panel */}
-            <article className="glass-box" style={{ padding: "24px" }}>
-              <span className="tag tag-amber" style={{ marginBottom: "12px" }}>
-                STORAGE ANALYZER
+            <article className="paper-card" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+              <span className="editorial-pill editorial-pill-green" style={{ alignSelf: "flex-start" }}>
+                Storage Analyzer
               </span>
-              <h2 className="headline-md" style={{ marginBottom: "10px" }}>
-                Reclaim space safely.
-              </h2>
-              <p style={{ margin: "0 0 16px", color: "var(--ink-secondary)", fontSize: "13px" }}>
+              <h2 className="headline-md">Reclaim space safely.</h2>
+              <p className="body-md" style={{ margin: 0, color: "rgba(42, 40, 37, 0.85)" }}>
                 Scan internal storage and SD cards offline in seconds to surface oversized videos,
                 duplicate media, and old APK installers. Recover accidental deletes with the
                 built-in Recycle Bin.
               </p>
-              <div style={{ display: "grid", gap: "8px" }}>
+              <div style={{ display: "grid", gap: "10px", marginTop: "6px" }}>
                 <div
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
-                    padding: "8px 12px",
-                    background: "rgba(255,255,255,0.45)",
-                    border: "1px solid var(--ink-border)",
+                    padding: "10px 14px",
+                    background: "var(--color-paper-soft)",
+                    border: "1px solid rgba(124, 124, 116, 0.28)",
+                    borderRadius: "8px",
+                    fontSize: "13.5px",
                   }}
                 >
                   <span>Smart Categories (Images, Video, Audio, Docs)</span>
-                  <strong>OFFLINE</strong>
+                  <strong style={{ color: "var(--color-primary)" }}>Offline</strong>
                 </div>
                 <div
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
-                    padding: "8px 12px",
-                    background: "rgba(255,255,255,0.45)",
-                    border: "1px solid var(--ink-border)",
+                    padding: "10px 14px",
+                    background: "var(--color-paper-soft)",
+                    border: "1px solid rgba(124, 124, 116, 0.28)",
+                    borderRadius: "8px",
+                    fontSize: "13.5px",
                   }}
                 >
                   <span>Recycle Bin Restore &amp; Delete Guard</span>
-                  <strong>INCLUDED</strong>
+                  <strong style={{ color: "var(--color-primary)" }}>Included</strong>
                 </div>
               </div>
             </article>
 
             {/* Open Source Panel */}
-            <article id="open-source" className="glass-box" style={{ padding: "24px" }}>
-              <span className="tag tag-maroon" style={{ marginBottom: "12px" }}>
-                OPEN SOURCE
+            <article
+              id="open-source"
+              className="paper-card"
+              style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+            >
+              <span className="editorial-pill" style={{ alignSelf: "flex-start" }}>
+                Open Source
               </span>
-              <h2 className="headline-md" style={{ marginBottom: "10px" }}>
-                Personal files. Public code.
-              </h2>
-              <p style={{ margin: "0 0 16px", color: "var(--ink-secondary)", fontSize: "13px" }}>
+              <h2 className="headline-md">Personal files. Public code.</h2>
+              <p className="body-md" style={{ margin: 0, color: "rgba(42, 40, 37, 0.85)" }}>
                 Built by independent developer Alok. Inspect every permission, verify offline-first
                 storage handling, and download signed APK releases directly from GitHub.
               </p>
               <pre
                 style={{
-                  margin: "0 0 16px",
-                  padding: "12px 14px",
-                  background: "var(--ink)",
-                  color: "var(--accent-cream)",
-                  border: "1.5px solid var(--ink-border)",
-                  fontSize: "12px",
+                  margin: 0,
+                  padding: "14px 16px",
+                  background: "var(--color-on-surface)",
+                  color: "var(--color-neutral)",
+                  borderRadius: "8px",
+                  fontSize: "13px",
                   overflowX: "auto",
                 }}
               >
                 {`const myFile = {\n  accountRequired: false,\n  offlineFirst: true,\n  dataSelling: false\n};`}
               </pre>
-              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center", marginTop: "4px" }}>
                 <a
                   href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-maroon btn-sm"
+                  className="button-primary button-sm"
                 >
-                  <PixelIcon name="github" size={14} />
-                  <span>VIEW REPOSITORY</span>
+                  <EditorialIcon name="github" size={14} />
+                  <span>View Repository</span>
                 </a>
-                <Link href="/privacy" className="btn btn-transparent btn-sm">
-                  <span>PRIVACY POLICY</span>
+                <Link href="/privacy" className="button-tertiary">
+                  Privacy Policy
                 </Link>
               </div>
             </article>
@@ -448,38 +408,41 @@ export function HomeClient({ initialStats }: { initialStats?: ReleaseStats }) {
             FAQ SECTION
            ============================================================ */}
         <section id="faq" className="page-section" aria-label="Frequently Asked Questions">
-          <div className="container" style={{ maxWidth: "860px" }}>
-            <div className="frame-outer" style={{ padding: "24px" }}>
-              <div style={{ marginBottom: "20px" }}>
-                <span className="tag tag-maroon" style={{ marginBottom: "10px" }}>
-                  FAQ
-                </span>
-                <h2 className="headline-lg">Straight answers</h2>
-              </div>
+          <div className="container">
+            <div className="section-header-centered">
+              <span className="section-eyebrow">FAQ</span>
+              <h2 className="headline-lg">Straight answers</h2>
+            </div>
 
-              <div className="faq-list">
-                {HOME_FAQS.map(({ question, answer }, index) => {
-                  const isOpen = openFaq === index;
-                  return (
-                    <div className={`faq-box ${isOpen ? "open" : ""}`} key={question}>
-                      <button
-                        type="button"
-                        className="faq-trigger"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaq(isOpen ? -1 : index)}
+            <div className="faq-list">
+              {HOME_FAQS.map(({ question, answer }, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div className={`faq-item ${isOpen ? "open" : ""}`} key={question}>
+                    <button
+                      type="button"
+                      className="faq-trigger"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    >
+                      <span>{question}</span>
+                      <span
+                        style={{
+                          fontSize: "20px",
+                          color: isOpen ? "var(--color-primary)" : "var(--color-tertiary)",
+                          flexShrink: 0,
+                        }}
+                        aria-hidden="true"
                       >
-                        <span>{question}</span>
-                        <span style={{ fontFamily: "var(--font-mono)", fontSize: "18px" }} aria-hidden="true">
-                          {isOpen ? "−" : "+"}
-                        </span>
-                      </button>
-                      <div className="faq-panel">
-                        <p>{answer}</p>
-                      </div>
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                    <div className="faq-panel">
+                      <p>{answer}</p>
                     </div>
-                  );
-                })}
-              </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

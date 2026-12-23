@@ -9,21 +9,27 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main className="donate-wrapper">
-      <div className="frame-outer" style={{ width: "min(440px, 100%)" }}>
-        <div className="frame-topbar">
-          <span>ERROR_404</span>
-          <span>NOT FOUND</span>
-        </div>
-        <div className="glass-reading" style={{ border: 0, borderRadius: 0, padding: "28px", display: "grid", gap: "14px", textAlign: "center" }}>
-          <h1 className="headline-lg">Page not found</h1>
-          <p style={{ color: "var(--ink-secondary)", margin: 0 }}>
-            The page you&apos;re looking for doesn&apos;t exist or has been moved.
-          </p>
-          <div>
-            <Link href="/" className="btn btn-maroon">
-              BACK TO MY FILE
-            </Link>
-          </div>
+      <div
+        className="paper-card"
+        style={{
+          width: "min(440px, 100%)",
+          padding: "32px 28px",
+          display: "grid",
+          gap: "16px",
+          textAlign: "center",
+        }}
+      >
+        <span className="editorial-pill" style={{ justifySelf: "center" }}>
+          Error 404
+        </span>
+        <h1 className="headline-md">Page not found</h1>
+        <p className="body-md" style={{ color: "var(--color-tertiary)", margin: 0 }}>
+          The page you&apos;re looking for doesn&apos;t exist or has been moved.
+        </p>
+        <div>
+          <Link href="/" className="button-primary">
+            Back to My File
+          </Link>
         </div>
       </div>
     </main>

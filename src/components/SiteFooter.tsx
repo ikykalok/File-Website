@@ -17,39 +17,40 @@ export function SiteFooter({
       <div className="container">
         <div className="footer-grid">
           <div style={{ maxWidth: "340px" }}>
-            <Link href="/" className="site-brand" aria-label="My File Home">
+            <Link href="/" className="nav-brand" aria-label="My File Home">
               <img
                 src="/assets/my-file-logo.png?v=2"
                 alt="My File app icon"
-                width={32}
-                height={32}
+                width={30}
+                height={30}
                 style={{
-                  width: "32px",
-                  height: "32px",
+                  width: "30px",
+                  height: "30px",
                   objectFit: "contain",
-                  border: "1.5px solid var(--ink-border)",
-                  borderRadius: "2px",
-                  background: "#FFFFFF",
+                  borderRadius: "6px",
+                  border: "1px solid rgba(124, 124, 116, 0.35)",
+                  background: "#ffffff",
                   flexShrink: 0,
                 }}
               />
-              <span>MY FILE</span>
+              <span>My File</span>
             </Link>
             <p
               style={{
                 marginTop: "12px",
                 marginBottom: 0,
-                fontSize: "13px",
-                color: "var(--ink-secondary)",
+                fontSize: "14px",
+                color: "var(--color-tertiary)",
+                lineHeight: 1.6,
               }}
             >
-              A free, offline-first, open-source Android file manager built by Alok.
+              A free, offline-first, open-source Android file manager crafted by Alok.
             </p>
           </div>
 
           <div className="footer-cols">
             <div className="footer-col">
-              <strong>PRODUCT</strong>
+              <strong>Product</strong>
               <Link href="/#features">Features</Link>
               <Link href="/blog">Blog</Link>
               <a href={apkDownloadUrl} target="_blank" rel="noopener noreferrer">
@@ -58,7 +59,7 @@ export function SiteFooter({
               <Link href="/#faq">FAQ</Link>
             </div>
             <div className="footer-col">
-              <strong>PROJECT</strong>
+              <strong>Project</strong>
               <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
                 GitHub
               </a>
@@ -68,7 +69,7 @@ export function SiteFooter({
               <Link href="/donate">Donate</Link>
             </div>
             <div className="footer-col">
-              <strong>LEGAL</strong>
+              <strong>Legal</strong>
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>
             </div>
@@ -76,18 +77,18 @@ export function SiteFooter({
         </div>
 
         <div
-          className="code-sm"
+          className="label-sm"
           style={{
             paddingTop: "18px",
             display: "flex",
             justifyContent: "space-between",
             flexWrap: "wrap",
             gap: "12px",
-            color: "var(--ink-secondary)",
+            color: "var(--color-tertiary)",
           }}
         >
-          <span>© {new Date().getFullYear()} MY FILE · BUILT BY ALOK</span>
-          <span>ANDROID 5.0+ · OPEN SOURCE · ZERO ADS</span>
+          <span>© {new Date().getFullYear()} My File · Built by Alok</span>
+          <span>Android 5.0+ · Open Source · Zero Ads</span>
         </div>
       </div>
     </footer>

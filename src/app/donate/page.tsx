@@ -45,25 +45,33 @@ export default function DonatePage() {
   return (
     <main className="donate-wrapper">
       <h1 className="sr-only">Support My File Development</h1>
-      <div className="frame-outer" style={{ width: "min(440px, 100%)" }}>
-        <div className="frame-topbar">
-          <span>SUPPORT_REDIRECT</span>
-          <span>COFFEE</span>
-        </div>
-        <div className="glass-reading" style={{ border: 0, borderRadius: 0, padding: "28px", display: "grid", gap: "16px", textAlign: "center" }}>
-          <p style={{ margin: 0, fontWeight: 600 }}>Taking you to the support page...</p>
+      <div
+        className="paper-card"
+        style={{
+          width: "min(440px, 100%)",
+          padding: "32px 28px",
+          display: "grid",
+          gap: "18px",
+          textAlign: "center",
+        }}
+      >
+        <span className="editorial-pill editorial-pill-green" style={{ justifySelf: "center" }}>
+          Support My File
+        </span>
+        <p className="body-md" style={{ margin: 0, fontWeight: 700 }}>
+          Taking you to the support page...
+        </p>
 
-          <div className="progress-container">
-            <div className="progress-bar" id="progress-bar"></div>
-          </div>
-          <div className="code-sm" style={{ color: "var(--ink-secondary)" }}>
-            Redirecting in <span id="countdown">5</span>s...
-          </div>
-
-          <button id="skip-btn" type="button" className="btn btn-maroon">
-            SKIP &amp; OPEN NOW
-          </button>
+        <div className="progress-container">
+          <div className="progress-bar" id="progress-bar"></div>
         </div>
+        <div className="label-sm" style={{ color: "var(--color-tertiary)" }}>
+          Redirecting in <span id="countdown">5</span>s...
+        </div>
+
+        <button id="skip-btn" type="button" className="button-primary">
+          Skip &amp; open now
+        </button>
       </div>
     </main>
   );

@@ -90,7 +90,7 @@ export default function BlogIndexPage() {
     <>
       <SiteHeader />
 
-      <main className="page-section" style={{ paddingBlock: "32px 64px" }}>
+      <main className="page-section" style={{ paddingBlock: "36px 72px" }}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
@@ -104,49 +104,28 @@ export default function BlogIndexPage() {
               alignItems: "center",
               flexWrap: "wrap",
               gap: "12px",
-              marginBottom: "20px",
+              marginBottom: "22px",
             }}
           >
-            <Link href="/" className="btn btn-transparent btn-sm">
-              &larr; BACK TO MY FILE
+            <Link href="/" className="button-secondary button-sm">
+              &larr; Back to My File
             </Link>
-            <span className="tag tag-lime">{posts.length} GUIDES PUBLISHED</span>
+            <span className="editorial-pill editorial-pill-green">
+              {posts.length} guides published
+            </span>
           </div>
 
-          <div className="frame-outer">
-            <div className="frame-topbar">
-              <span>MY_FILE_BLOG — GUIDES &amp; TUTORIALS</span>
-              <span>{posts.length} ARTICLES</span>
-            </div>
+          <header className="paper-card" style={{ marginBottom: "24px", padding: "28px" }}>
+            <h1 className="headline-lg" style={{ marginBottom: "10px" }}>
+              My File <span style={{ color: "var(--color-primary)" }}>Blog</span>
+            </h1>
+            <p className="body-lg" style={{ color: "rgba(42, 40, 37, 0.85)", margin: 0, maxWidth: "720px" }}>
+              Clear, tested guides on Android storage cleanup, offline file management, Wi-Fi PC
+              transfers, and getting the most out of My File.
+            </p>
+          </header>
 
-            <div style={{ padding: "24px" }}>
-              <header
-                className="glass-box"
-                style={{
-                  padding: "22px",
-                  marginBottom: "24px",
-                }}
-              >
-                <h1 className="headline-display" style={{ marginBottom: "10px" }}>
-                  MY FILE <span style={{ color: "var(--accent-maroon)" }}>BLOG</span>
-                </h1>
-                <p
-                  style={{
-                    fontSize: "14px",
-                    color: "var(--ink-secondary)",
-                    lineHeight: 1.65,
-                    margin: 0,
-                    maxWidth: "740px",
-                  }}
-                >
-                  Clear, tested guides on Android storage cleanup, offline file management, Wi-Fi
-                  PC transfers, and getting the most out of My File.
-                </p>
-              </header>
-
-              <BlogIndexClient posts={posts} categories={categories} />
-            </div>
-          </div>
+          <BlogIndexClient posts={posts} categories={categories} />
         </div>
       </main>
 

@@ -38,13 +38,12 @@ export function BlogIndexClient({
     <div>
       {/* Search & Category Filters */}
       <div
-        className="glass-box"
+        className="paper-card"
         style={{
-          padding: "16px",
-          marginBottom: "22px",
+          marginBottom: "24px",
           display: "flex",
           flexDirection: "column",
-          gap: "12px",
+          gap: "14px",
         }}
       >
         <input
@@ -56,17 +55,7 @@ export function BlogIndexClient({
           }}
           placeholder="Search guides, Android errors, storage tips, or topics..."
           aria-label="Search blog posts"
-          style={{
-            width: "100%",
-            minHeight: "42px",
-            padding: "10px 14px",
-            borderRadius: "3px",
-            border: "1.5px solid var(--ink-border)",
-            background: "rgba(255, 255, 255, 0.85)",
-            fontSize: "13px",
-            color: "var(--ink)",
-            outline: "none",
-          }}
+          className="editorial-input"
         />
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
           {["All", ...categories].map((cat) => {
@@ -79,26 +68,26 @@ export function BlogIndexClient({
                   setActiveCategory(cat);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className={`tag ${active ? "tag-maroon" : "tag-transparent"}`}
-                style={{ cursor: "pointer" }}
+                className={`editorial-pill ${active ? "editorial-pill-green" : ""}`}
+                style={{ cursor: "pointer", padding: "6px 14px" }}
               >
                 {cat}
               </button>
             );
           })}
         </div>
-        <div className="code-sm" style={{ color: "var(--ink-secondary)" }}>
-          SHOWING {visiblePosts.length} OF {filtered.length} ARTICLES
+        <div className="label-sm" style={{ color: "var(--color-tertiary)" }}>
+          Showing {visiblePosts.length} of {filtered.length} articles
         </div>
       </div>
 
       {/* Post Grid */}
       {visiblePosts.length === 0 ? (
-        <div className="glass-box" style={{ padding: "48px 24px", textAlign: "center" }}>
+        <div className="paper-card" style={{ padding: "48px 24px", textAlign: "center" }}>
           <h2 className="headline-sm" style={{ marginBottom: "8px" }}>
             No matching guides found
           </h2>
-          <p style={{ color: "var(--ink-secondary)", margin: 0 }}>
+          <p className="body-sm" style={{ color: "var(--color-tertiary)", margin: 0 }}>
             Try another keyword or switch back to All categories.
           </p>
         </div>
@@ -107,20 +96,19 @@ export function BlogIndexClient({
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))",
-            gap: "16px",
+            gap: "18px",
           }}
         >
           {visiblePosts.map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="glass-reading"
+              className="paper-card"
               style={{
-                padding: "18px",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                gap: "14px",
+                gap: "16px",
                 textDecoration: "none",
               }}
             >
@@ -134,31 +122,31 @@ export function BlogIndexClient({
                     marginBottom: "12px",
                   }}
                 >
-                  <span className="tag tag-maroon">{post.category}</span>
-                  <span className="code-sm" style={{ color: "var(--ink-secondary)" }}>
+                  <span className="editorial-pill editorial-pill-green">{post.category}</span>
+                  <span className="label-sm" style={{ color: "var(--color-tertiary)" }}>
                     {post.readingTime}
                   </span>
                 </div>
                 <h2 className="headline-sm" style={{ marginBottom: "8px" }}>
                   {post.title}
                 </h2>
-                <p style={{ fontSize: "13px", color: "var(--ink-secondary)", margin: 0 }}>
+                <p className="body-sm" style={{ color: "rgba(42, 40, 37, 0.82)", margin: 0 }}>
                   {post.description}
                 </p>
               </div>
               <div
-                className="code-sm"
+                className="label-sm"
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  paddingTop: "10px",
-                  borderTop: "1px solid var(--ink-border)",
+                  paddingTop: "12px",
+                  borderTop: "1px solid rgba(124, 124, 116, 0.25)",
                 }}
               >
-                <span>{post.date}</span>
-                <span style={{ color: "var(--accent-maroon)", fontWeight: 700 }}>
-                  READ GUIDE &rarr;
+                <span style={{ color: "var(--color-tertiary)" }}>{post.date}</span>
+                <span style={{ color: "var(--color-primary)", fontWeight: 700 }}>
+                  Read guide &rarr;
                 </span>
               </div>
             </Link>
@@ -168,13 +156,13 @@ export function BlogIndexClient({
 
       {/* Load More */}
       {hasMore && (
-        <div style={{ textAlign: "center", marginTop: "24px" }}>
+        <div style={{ textAlign: "center", marginTop: "28px" }}>
           <button
             type="button"
-            className="btn btn-maroon"
+            className="button-primary"
             onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
           >
-            LOAD MORE ARTICLES ({filtered.length - visibleCount} REMAINING)
+            Load more articles ({filtered.length - visibleCount} remaining)
           </button>
         </div>
       )}

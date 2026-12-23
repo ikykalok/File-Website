@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PixelIcon } from "./PixelIcon";
+import { EditorialIcon } from "./EditorialIcon";
 
 interface AboutSupportSectionProps {
   apkDownloadUrl: string;
@@ -39,128 +39,126 @@ export function AboutSupportSection({
   };
 
   return (
-    <section
-      id="about"
-      className="page-section"
-      aria-label="About and Support"
-    >
+    <section id="about" className="page-section" aria-label="About and Support">
       <div
         className="container"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          gap: "20px",
+          gap: "22px",
         }}
       >
-        {/* Left Box: About */}
+        {/* Left Card: About */}
         <article
-          className="glass-box"
+          className="paper-card"
           style={{
-            padding: "24px",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            gap: "20px",
+            gap: "22px",
           }}
         >
           <div>
-            <span className="tag tag-maroon" style={{ marginBottom: "14px" }}>
-              BUILT BY A STUDENT
+            <span className="editorial-pill" style={{ marginBottom: "14px" }}>
+              Built by a student
             </span>
-            <h2 className="headline-md" style={{ marginBottom: "10px" }}>
+            <h2 className="headline-md" style={{ marginBottom: "12px" }}>
               Hi, I&apos;m Alok.
             </h2>
-            <p style={{ margin: 0, color: "var(--ink-secondary)" }}>
+            <p className="body-md" style={{ margin: 0, color: "rgba(42, 40, 37, 0.85)" }}>
               I&apos;m a student and independent developer who built My File out of a passion for a
               clean, ad-free, offline-first file manager on Android — combining thoughtful design,
               fast storage performance, and open development without corporate clutter.
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "10px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "12px" }}>
             <a
               href="https://github.com/ikykalok"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-transparent"
+              className="button-secondary"
             >
-              <PixelIcon name="github" size={16} />
+              <EditorialIcon name="github" size={16} />
               <span>GitHub</span>
             </a>
             <a
               href="https://www.instagram.com/itsalok"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-transparent"
+              className="button-secondary"
             >
-              <PixelIcon name="about" size={16} />
+              <EditorialIcon name="instagram" size={16} />
               <span>Instagram</span>
             </a>
           </div>
         </article>
 
-        {/* Right Box: Support & Download */}
+        {/* Right Card: Support & Download */}
         <article
           id="support"
-          className="glass-box"
+          className="paper-card"
           style={{
-            padding: "24px",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            gap: "20px",
+            gap: "22px",
           }}
         >
           <div>
-            <span className="tag tag-amber" style={{ marginBottom: "14px" }}>
-              READY TO EXPLORE?
+            <span className="editorial-pill editorial-pill-green" style={{ marginBottom: "14px" }}>
+              Ready to explore?
             </span>
-            <h2 className="headline-md" style={{ marginBottom: "10px" }}>
+            <h2 className="headline-md" style={{ marginBottom: "12px" }}>
               Get My File on Android.
             </h2>
-            <p style={{ margin: 0, color: "var(--ink-secondary)" }}>
+            <p className="body-md" style={{ margin: 0, color: "rgba(42, 40, 37, 0.85)" }}>
               Download the latest verified APK release directly, or fuel independent open-source
               development.{latestVersion ? ` (${latestVersion})` : ""}
             </p>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "10px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "12px" }}>
               <a
                 href={apkDownloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-maroon"
+                className="button-primary"
               >
-                <PixelIcon name="download" size={16} />
+                <EditorialIcon name="download" size={16} />
                 <span>Download App</span>
               </a>
               <a
                 href="https://buymeacoffee.com/ikyk"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-amber"
+                className="button-secondary"
               >
-                <PixelIcon name="support" size={16} />
+                <EditorialIcon name="coffee" size={16} />
                 <span>Buy Me a Coffee</span>
               </a>
             </div>
             <button
               type="button"
               onClick={handleCopyUpi}
-              className="btn btn-transparent"
-              style={{ width: "100%" }}
+              className="button-secondary"
+              style={{
+                width: "100%",
+                borderColor: copied ? "var(--color-primary)" : undefined,
+                color: copied ? "var(--color-primary)" : undefined,
+              }}
               aria-live="polite"
             >
               {copied ? (
                 <>
-                  <PixelIcon name="check" size={16} />
-                  <span>COPIED: {UPI_ID}</span>
+                  <EditorialIcon name="check" size={16} />
+                  <span>Copied: {UPI_ID}</span>
                 </>
               ) : (
                 <>
-                  <PixelIcon name="sparkles" size={16} />
-                  <span>SUPPORT ({UPI_ID})</span>
+                  <EditorialIcon name="copy" size={16} />
+                  <span>Support ({UPI_ID})</span>
                 </>
               )}
             </button>
